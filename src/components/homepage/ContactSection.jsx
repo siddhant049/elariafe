@@ -25,7 +25,7 @@ const ContactSection = () => {
             Contact us
           </h2>
           <p className="mb-7 mt-3 text-[1.02rem] leading-7 text-slate-600">
-            Visit our centre or reach out to us directly for appointments,
+            Visit our centre in Gurugram or reach out to us directly for appointments,
             queries, and support.
           </p>
 
@@ -39,7 +39,7 @@ const ContactSection = () => {
                 <br />
                 1st Floor, Malibu shopping arcade, Malibu Town 
                 <br />
-                Sector 47, Gurgaon, Haryana 122002
+                Sector 47, Gurugram, Haryana 122002
               </p>
             </div>
 
@@ -64,7 +64,7 @@ const ContactSection = () => {
                 Clinic hours
               </h3>
               <p className="text-sm leading-6">
-                Monday – Sunday: 11:00 AM to 7:00 PM
+                Monday – Sunday: 10:30 AM to 8:00 PM
               </p>
             </div>
           </div>

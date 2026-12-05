@@ -1,181 +1,412 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.3,
-    },
-  },
-};
+import { motion, AnimatePresence } from "framer-motion";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
-const scaleIn = {
-  hidden: { scale: 0.95, opacity: 0 },
-  visible: {
-    scale: 1,
-    opacity: 1,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+// Each answer is a list of content blocks so long answers stay readable.
+// Block types: p, address, contact, categories, principles
+const faqs = [
+  {
+    question: "Where is Elaria Esthetique located?",
+    answer: [
+      {
+        type: "address",
+        title: "Elaria Esthetique",
+        lines: [
+          "1st Floor, Malibu Shopping Arcade, Malibu Town",
+          "Sector 47, Gurugram, Haryana – 122002, India",
+        ],
+      },
+      {
+        type: "p",
+        text: "The clinic is situated in Sector 47, Gurugram, near Good Earth Mall, making it accessible to clients from Malibu Town, Sector 46, Sector 48, Sohna Road and other parts of Gurugram.",
+      },
+      {
+        type: "contact",
+        items: [
+          { label: "Phone", value: "+91 92665 11393", href: "tel:+919266511393" },
+          {
+            label: "Email",
+            value: "elariaesthetique@gmail.com",
+            href: "mailto:elariaesthetique@gmail.com",
+          },
+          {
+            label: "Website",
+            value: "www.elariaesthetique.in",
+            href: "https://www.elariaesthetique.in/",
+          },
+        ],
+      },
+    ],
   },
+  {
+    question: "What treatments does Elaria Esthetique offer?",
+    answer: [
+      {
+        type: "p",
+        text: "Elaria Esthetique offers a range of aesthetic, skin, hair, laser, body-contouring and wellness treatments. Its key treatment categories include:",
+      },
+      {
+        type: "categories",
+        groups: [
+          {
+            title: "Skin Treatments",
+            items: [
+              "Acne and acne management treatments",
+              "Pigmentation treatments",
+              "Skin rejuvenation",
+              "Chemical peels",
+              "Hydrating and medi-facials",
+              "Skin texture and glow treatments",
+              "Anti-ageing skin solutions",
+            ],
+          },
+          {
+            title: "Hair Treatments",
+            items: [
+              "Hair restoration treatments",
+              "Hair nourishment and rejuvenation",
+            ],
+          },
+          {
+            title: "Laser Treatments",
+            items: [
+              "Laser hair reduction",
+              "Selected laser-based aesthetic procedures",
+            ],
+          },
+          {
+            title: "Advanced Aesthetic Treatments",
+            items: [
+              "Botox treatments",
+              "Dermal fillers",
+              "Thread lift procedures",
+              "Facial rejuvenation and aesthetic enhancement",
+            ],
+          },
+          {
+            title: "Body Contouring and Wellness",
+            items: [
+              "Non-surgical body-contouring solutions",
+              "Weight-management and body wellness programmes",
+              "Ayurveda-based therapies",
+              "Relaxation and restorative wellness treatments",
+            ],
+          },
+        ],
+      },
+      {
+        type: "note",
+        text: "Treatment suitability, availability and expected results are assessed individually during consultation.",
+      },
+    ],
+  },
+  {
+    question: "Who provides or supervises the treatments at Elaria Esthetique?",
+    answer: [
+      {
+        type: "p",
+        text: "Elaria Esthetique follows a professional team-based approach to aesthetic and wellness care, with clinical assessment and treatment planning involving its associated medical professional.",
+      },
+      {
+        type: "p",
+        text: "The clinic also has trained team members who support treatment delivery, client coordination and post-treatment care.",
+      },
+      {
+        type: "p",
+        text: "At Elaria Esthetique, treatments are assigned according to the professional qualifications, training and scope of practice required for each procedure. Medical and injectable procedures are undertaken by appropriately qualified and authorised medical professionals.",
+      },
+    ],
+  },
+  {
+    question: "What makes Elaria Esthetique's approach credible?",
+    answer: [
+      {
+        type: "p",
+        text: "Elaria Esthetique believes that aesthetic treatments should be guided by professional expertise, honest recommendations and individual suitability rather than unrealistic beauty promises. The clinic's approach is based on the following principles:",
+      },
+      {
+        type: "principles",
+        items: [
+          {
+            title: "Consultation-First Approach",
+            text: "Every treatment journey begins with understanding the client's concerns, expectations, medical history and desired outcomes before suggesting an appropriate treatment.",
+          },
+          {
+            title: "Qualified Professional Involvement",
+            text: "Clinical assessment and treatment planning involve appropriately qualified professionals. Procedures are assigned according to the qualifications and scope of practice required.",
+          },
+          {
+            title: "Personalised Treatment Plans",
+            text: "Elaria does not believe in a one-treatment-fits-all approach. Treatment recommendations are customised according to individual skin and hair conditions, concerns and goals.",
+          },
+          {
+            title: "No False Promises",
+            text: "The clinic believes in transparent communication about expected results, treatment limitations, possible risks, recovery periods and the number of sessions that may be required.",
+          },
+          {
+            title: "Hygiene and Safety",
+            text: "Maintaining hygiene, appropriate infection-control practices, equipment standards and treatment protocols is an important part of the clinic's service philosophy.",
+          },
+          {
+            title: "Informed Consent",
+            text: "Clients are informed about the proposed procedure, expected outcomes, potential side effects and aftercare requirements before treatment.",
+          },
+          {
+            title: "Standard Operating Procedures (SOPs)",
+            text: "The clinic emphasises structured treatment protocols, trained personnel, consistent service standards and appropriate documentation.",
+          },
+          {
+            title: "Result-Oriented Care and Follow-Up",
+            text: "Elaria focuses on monitoring treatment progress, providing appropriate aftercare guidance and reviewing outcomes to support a consistent treatment experience.",
+          },
+        ],
+      },
+      {
+        type: "note",
+        text: "At Elaria Esthetique, the objective is not simply to provide an aesthetic service but to build a relationship based on trust, transparency, professional care and long-term client confidence.",
+      },
+    ],
+  },
+  {
+    question: "Do you offer financing options?",
+    answer: [
+      {
+        type: "p",
+        text: "Yes, we offer flexible financing options and payment plans to make treatments accessible. We accept major credit cards, and our team can help you explore financing solutions that fit your budget.",
+      },
+    ],
+  },
+  {
+    question: "What should I expect during my first consultation?",
+    answer: [
+      {
+        type: "p",
+        text: "Your first consultation includes a comprehensive assessment of your concerns, medical history review, and personalized treatment recommendations. We'll discuss your goals, answer questions, and create a customized treatment plan.",
+      },
+    ],
+  },
+];
+
+const AnswerBlock = ({ block }) => {
+  switch (block.type) {
+    case "p":
+      return <p className="text-[0.97rem] leading-7 text-slate-600">{block.text}</p>;
+
+    case "note":
+      return (
+        <p className="rounded-2xl border-l-2 border-[#d6b384] bg-[#fbf6ef] px-5 py-4 text-[0.95rem] italic leading-7 text-[#10233f]/80">
+          {block.text}
+        </p>
+      );
+
+    case "address":
+      return (
+        <div className="flex items-start gap-4 rounded-2xl border border-[#eadfce] bg-[#fbf6ef] p-5">
+          <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#10233f] text-[#d6b384]">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+          </span>
+          <div>
+            <p className="font-medium text-[#10233f]">{block.title}</p>
+            {block.lines.map((line) => (
+              <p key={line} className="text-[0.95rem] leading-7 text-slate-600">
+                {line}
+              </p>
+            ))}
+          </div>
+        </div>
+      );
+
+    case "contact":
+      return (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {block.items.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="rounded-2xl border border-[#eadfce] bg-white px-4 py-3 transition hover:border-[#d6b384] hover:shadow-[0_10px_30px_rgba(17,24,39,0.06)]"
+            >
+              <span className="block text-[10px] uppercase tracking-[0.26em] text-[#9a7b52]">
+                {item.label}
+              </span>
+              <span className="mt-1 block break-all text-sm font-medium text-[#10233f]">
+                {item.value}
+              </span>
+            </a>
+          ))}
+        </div>
+      );
+
+    case "categories":
+      return (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {block.groups.map((group, i) => (
+            <div
+              key={group.title}
+              className="rounded-2xl border border-[#eadfce] bg-white p-5"
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <span className="text-xs font-medium tracking-[0.2em] text-[#b8925f]">
+                  {String.fromCharCode(65 + i)}
+                </span>
+                <h4 className="font-medium text-[#10233f]">{group.title}</h4>
+              </div>
+              <ul className="space-y-1.5">
+                {group.items.map((item) => (
+                  <li key={item} className="flex gap-2.5 text-sm leading-6 text-slate-600">
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#d6b384]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+
+    case "principles":
+      return (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {block.items.map((item, i) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-[#eadfce] bg-white p-5"
+            >
+              <div className="mb-2 flex items-center gap-3">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#10233f] text-xs text-[#d6b384]">
+                  {i + 1}
+                </span>
+                <h4 className="font-medium leading-6 text-[#10233f]">{item.title}</h4>
+              </div>
+              <p className="text-sm leading-6 text-slate-600">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      );
+
+    default:
+      return null;
+  }
 };
 
 const FAQsSection = () => {
-  const [activeFaq, setActiveFaq] = useState(-1);
-  const faqs = [
-    {
-      question: "Are the treatments safe and FDA approved?",
-      answer:
-        "Yes, all our treatments are performed using FDA-approved equipment and techniques. Our medical professionals ensure the highest safety standards are maintained throughout your treatment journey.",
-    },
-    {
-      question: "How long do the results typically last?",
-      answer:
-        "Results vary depending on the treatment and individual factors. Most aesthetic treatments provide results lasting 6-18 months, while some surgical procedures offer permanent results. We'll discuss realistic expectations during your consultation.",
-    },
-    {
-      question: "What is the recovery time for treatments?",
-      answer:
-        "Recovery time depends on the specific treatment. Non-invasive procedures like Botox typically require minimal downtime (1-2 days), while more comprehensive treatments may need 1-2 weeks for full recovery. We'll provide detailed aftercare instructions.",
-    },
-    {
-      question: "Do you offer financing options?",
-      answer:
-        "Yes, we offer flexible financing options and payment plans to make treatments accessible. We accept major credit cards, and our team can help you explore financing solutions that fit your budget.",
-    },
-    {
-      question: "What should I expect during my first consultation?",
-      answer:
-        "Your first consultation includes a comprehensive assessment of your concerns, medical history review, and personalized treatment recommendations. We'll discuss your goals, answer questions, and create a customized treatment plan.",
-    },
-    {
-      question: "Are there any age restrictions for treatments?",
-      answer:
-        "Most treatments are suitable for adults 18 and older. Some procedures may have different age guidelines based on individual circumstances. We'll assess your eligibility during the consultation and recommend the most appropriate treatments.",
-    },
-    {
-      question: "How do I know which treatment is right for me?",
-      answer:
-        "You don’t need to decide on your own. During your consultation, our experts will assess your concerns, skin or hair type, lifestyle, and goals, then recommend a customized treatment plan that suits you best.",
-    },
-    {
-      question:
-        "Do I need to stop my current skincare or medications before treatment?",
-      answer:
-        "In some cases, we may ask you to pause certain products or medications, such as retinoids or blood thinners, before a procedure. Our doctor will review your current routine and medical history and give you clear pre-treatment instructions.",
-    },
-    {
-      question: "How soon will I see results after my treatment?",
-      answer:
-        "Some treatments show visible improvement immediately or within a few days, while others work gradually over several weeks as your skin or hair regenerates. During your consultation, we’ll explain the expected timeline and how many sessions you may need.",
-    },
-    // {
-    //   question: "Can I combine multiple treatments in one treatment plan?",
-    //   answer:
-    //     "Yes, in many cases treatments can be combined to address multiple concerns more effectively. During your consultation, our experts will recommend a safe and personalized plan based on your goals, skin or hair condition, and recovery requirements.",
-    // },
-  ];
+  const [activeFaq, setActiveFaq] = useState(0);
 
   return (
-    <section className="border-t border-[#eee2d4] bg-[#fcfaf7] px-6 py-24">
-      <div className="mx-auto max-w-[88rem]">
+    <section className="border-t border-[#eee2d4] bg-[#fcfaf7] px-6 py-20 lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16">
+        {/* Intro column */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          variants={staggerContainer}
-          className="mb-16 text-center"
+          variants={fadeUp}
+          className="lg:sticky lg:top-32 lg:self-start"
         >
-          <motion.h2
-            variants={fadeUp}
-            className="text-4xl font-light tracking-[-0.03em] text-[#10233f] md:text-5xl"
-          >
+          <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
+            FAQs
+          </p>
+          <h2 className="mt-4 text-4xl font-light leading-tight tracking-[-0.03em] text-[#10233f] md:text-5xl">
             Frequently Asked Questions
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-600"
-          >
-            Find answers to common questions about our treatments and services
-          </motion.p>
-        </motion.div>
+          </h2>
+          <p className="mt-5 text-base leading-7 text-slate-600">
+            Everything you need to know about Elaria Esthetique in Gurugram — our
+            location, treatments, team and approach to care.
+          </p>
 
-        <motion.div
-          variants={staggerContainer}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
-        >
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              variants={scaleIn}
-              whileHover={{ y: -6 }}
-              onMouseEnter={() => setActiveFaq(index)}
-              onMouseLeave={() => setActiveFaq(-1)}
-              className="group relative h-[300px] [perspective:1400px]"
+          <div className="mt-8 rounded-[26px] bg-[#10233f] p-6 text-white shadow-[0_22px_50px_rgba(16,35,63,0.18)]">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#d6b384]">
+              Still have questions?
+            </p>
+            <p className="mt-3 text-sm leading-6 text-white/75">
+              Our clinic team is happy to help you choose the right treatment.
+            </p>
+            <a
+              href="tel:+919266511393"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#d6b384] px-5 py-2.5 text-sm font-medium text-[#10233f] transition hover:bg-[#c9a26f]"
             >
-              <motion.div
-                animate={{ rotateY: activeFaq === index ? 180 : 0 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="relative h-full w-full"
-                style={{ transformStyle: "preserve-3d" }}
-              >
-                <div
-                  className="absolute inset-0 overflow-hidden rounded-[28px] border border-[#e9dfd2] bg-white p-6 shadow-[0_16px_40px_rgba(17,24,39,0.04)]"
-                  style={{ backfaceVisibility: "hidden" }}
-                >
-                  <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#d6b384] via-[#b8925f] to-[#d6b384] opacity-75" />
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f7f1ea] text-[#9a7b52]">
-                      {String(index + 1).padStart(2, "0")}
-                    </div>
-                  
-                  </div>
-                  <div className="flex h-[calc(100%-3.5rem)] flex-col justify-between">
-                    <h3 className="max-w-xl text-xl font-medium leading-8 text-[#10233f]">
-                      {faq.question}
-                    </h3>
-                    <div className="flex items-center justify-between border-t border-[#efe4d7] pt-4">
-                      <span className="text-sm text-slate-500">Read answer</span>
-                      <span className="text-lg text-[#b8925f]">↗</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  className="absolute inset-0 overflow-hidden rounded-[28px] border border-[#27486f] bg-[linear-gradient(180deg,#173154,#10233f)] p-6 text-white shadow-[0_22px_50px_rgba(16,35,63,0.24)]"
-                  style={{
-                    backfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)",
-                  }}
-                >
-                  <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#d6b384] via-[#f0d7ac] to-[#d6b384]" />
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/10 text-[#f3dfbc]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.28em] text-[#f3dfbc]">
-                      Answer
-                    </span>
-                  </div>
-                  <div className="flex h-[calc(100%-3.5rem)] flex-col justify-between">
-                    <p className="text-base leading-7 text-white/90">{faq.answer}</p>
-                    
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          ))}
+              Call +91 92665 11393
+            </a>
+          </div>
         </motion.div>
+
+        {/* Accordion */}
+        <div className="space-y-4">
+          {faqs.map((faq, index) => {
+            const isOpen = activeFaq === index;
+            return (
+              <motion.div
+                key={faq.question}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
+                className={`overflow-hidden rounded-[26px] border bg-white transition-shadow duration-300 ${
+                  isOpen
+                    ? "border-[#d6b384]/60 shadow-[0_22px_55px_rgba(17,24,39,0.08)]"
+                    : "border-[#e9dfd2] shadow-[0_10px_30px_rgba(17,24,39,0.03)] hover:border-[#d6b384]/50"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveFaq(isOpen ? -1 : index)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center gap-5 px-6 py-5 text-left md:px-7 md:py-6"
+                >
+                  <span
+                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm transition-colors ${
+                      isOpen
+                        ? "bg-[#10233f] text-[#d6b384]"
+                        : "bg-[#f7f1ea] text-[#9a7b52]"
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="flex-1 text-lg font-medium leading-7 text-[#10233f] md:text-xl">
+                    {faq.question}
+                  </h3>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e9dfd2] text-xl leading-none text-[#b8925f]"
+                  >
+                    +
+                  </motion.span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="answer"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <div className="space-y-5 border-t border-[#f0e7dc] px-6 pb-7 pt-6 md:px-7 md:pl-[5.5rem]">
+                        {faq.answer.map((block, i) => (
+                          <AnswerBlock key={i} block={block} />
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

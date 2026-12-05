@@ -3,9 +3,32 @@ import { motion } from "framer-motion";
 import navroopPhoto from "../../assets/management/navroop.jpeg";
 import akanshaPhoto from "../../assets/management/akansha.jpeg";
 import kawalPhoto from "../../assets/management/kawal.jpeg";
+import drsamixa from "../../assets/management/drsamixa.png";
 import ourTeamPhoto from "../../assets/management/ourTeam.jpeg";
 
 const experts = [
+  {
+    key: "Consultant_Doctor",
+    initials: "CS",
+    photo: drsamixa,
+    name: "Dr. Samixa Batham",
+    designation: "Consultant Aesthetic Physician",
+    experience: "MBBS, Fellowship in Aesthetic Medicine, Advanced International Training in Facial Injectables and surgical Anatomy (South Korea) and master trainer in aesthetic medicine",
+   
+    note: "",
+
+    accent: "Consultant Doctor",
+  },
+    {
+    key: "doctor",
+    initials: "DR",
+    photo: navroopPhoto,
+    name: "Dr. Navroop Kaur ",
+    designation: "Aesthetic Doctor",
+    experience: "BAMS & Post Graduate Diploma in Dermatology",
+    note: "Doctor leads the treatment planning with a refined, patient-first approach to aesthetic care.",
+    accent: "Clinical Assessment And Treatment",
+  },
   {
     key: "cm",
     initials: "KB",
@@ -15,16 +38,6 @@ const experts = [
     experience: "20 Years of experience",
     note: "Center Manager supports clients with personalized cosmetology guidance focused on skin health, confidence, and everyday care.",
     accent: "Senior Cosmetologist",
-  },
-  {
-    key: "doctor",
-    initials: "DR",
-    photo: navroopPhoto,
-    name: "Dr Navroop Kaur ",
-    designation: "Aesthetic Doctor",
-    experience: "BAMS & Post Graduate Diploma in Dermatology",
-    note: "Doctor leads the treatment planning with a refined, patient-first approach to aesthetic care.",
-    accent: "Clinical Assessment And Treatment",
   },
   {
     key: "cosmetologist",
@@ -60,73 +73,62 @@ const TrustMetrics = () => {
             </p>
           </div>
           <h2 className="mt-4 text-3xl font-light tracking-[-0.04em] text-white md:text-4xl">
-            The experts behind every calm, premium and result driven experience at Elaria
+            The experts behind every calm, premium and result driven experience at Elaria in Gurugram
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/76">
             Meet the expert team behind your care - skilled professionals dedicated to delivering personalized, premium, and trustworthy aesthetic results.
           </p>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {experts.map((expert, index) => (
-            <motion.div
+            <motion.article
               key={expert.key}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.08 }}
               whileHover={{ y: -4 }}
-              className="group relative overflow-hidden rounded-[34px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.05))] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur-xl transition duration-300 hover:border-[#d6b384]/35 hover:shadow-[0_30px_80px_rgba(0,0,0,0.24)] md:p-6"
+              className={`group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.10),rgba(255,255,255,0.04))] shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur-xl transition duration-300 hover:border-[#d6b384]/40 hover:shadow-[0_30px_80px_rgba(0,0,0,0.26)]`}
             >
-              <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,rgba(214,179,132,0.15),rgba(214,179,132,0.9),rgba(214,179,132,0.15))]" />
-              <div className="absolute right-0 top-0 h-28 w-28 bg-[radial-gradient(circle_at_top_right,rgba(214,179,132,0.22),transparent_65%)] opacity-80" />
-              <div className="absolute left-6 top-20 h-28 w-28 rounded-full bg-[rgba(214,179,132,0.10)] blur-2xl" />
-
-              <div className="relative">
-                <div className="flex flex-col items-center gap-4 text-center">
-                  <div className="relative flex h-40 w-40 items-center justify-center rounded-[36px] border border-white/12 bg-[linear-gradient(160deg,rgba(214,179,132,0.28),rgba(255,255,255,0.1))] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
-                    {expert.photo ? (
-                      <img
-                        src={expert.photo}
-                        alt={expert.name}
-                        className="h-[132px] w-[132px] rounded-[30px] border border-white/10 object-cover object-top"
-                      />
-                    ) : (
-                      <div className="flex h-[132px] w-[132px] items-center justify-center rounded-[30px] border border-white/10 bg-[rgba(8,18,30,0.62)] text-[1.55rem] font-medium tracking-[0.16em] text-[#d6b384]">
-                        {expert.initials}
-                      </div>
-                    )}
+              {/* Photo */}
+              <div className="relative aspect-[4/5] overflow-hidden">
+                {expert.photo ? (
+                  <img
+                    src={expert.photo}
+                    alt={expert.name}
+                    className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-[rgba(8,18,30,0.62)] text-4xl font-medium tracking-[0.16em] text-[#d6b384]">
+                    {expert.initials}
                   </div>
-
-                  <div className="rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-[9px] uppercase tracking-[0.24em] text-white/72">
-                    {expert.designation}
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-[9px] uppercase tracking-[0.26em] text-[#d6b384]">
-                    {expert.accent}
-                  </p>
-                  <h3 className="mt-2.5 text-[1.35rem] font-medium tracking-[-0.03em] text-white">
+                )}
+                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#10233f] via-[#10233f]/60 to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#10233f]/55 px-3 py-1.5 text-[9px] uppercase tracking-[0.24em] text-[#d6b384] backdrop-blur-md">
+                  {expert.accent}
+                </span>
+                <div className="absolute inset-x-0 bottom-0 px-5 pb-4">
+                  <h3 className="text-[1.3rem] font-medium leading-tight tracking-[-0.03em] text-white">
                     {expert.name}
                   </h3>
-                  <p className="mt-2.5 text-sm font-medium text-white/88">
-                    {expert.experience}
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-white/75">
+                    {expert.designation}
                   </p>
                 </div>
-
-                <div className="mt-5 rounded-[24px] border border-white/10 bg-[linear-gradient(180deg,rgba(7,16,26,0.58),rgba(7,16,26,0.34))] px-4 py-4">
-                  <p className="text-sm leading-6 text-white/78">{expert.note}</p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between">
-                  <div className="h-[1px] flex-1 bg-[linear-gradient(90deg,rgba(214,179,132,0.7),rgba(255,255,255,0.05))]" />
-                  <span className="ml-4 text-[9px] uppercase tracking-[0.24em] text-white/45">
-                    Elaria Team
-                  </span>
-                </div>
               </div>
-            </motion.div>
+
+              {/* Details */}
+              <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+                <div className="h-[2px] w-10 rounded-full bg-[#d6b384]" />
+                <p className="mt-3 text-sm font-medium leading-6 text-white/90">
+                  {expert.experience}
+                </p>
+                <p className="mt-3 text-sm leading-6 text-white/65">
+                  {expert.note}
+                </p>
+              </div>
+            </motion.article>
           ))}
         </div>
 

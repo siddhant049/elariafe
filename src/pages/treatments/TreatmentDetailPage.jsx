@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button, Card, Col, Row } from "antd";
@@ -221,7 +221,7 @@ const getServiceIdFromTreatment = (treatmentName) => {
 };
 
 // Treatment data - same as in Services.jsx but expanded
-const TREATMENT_DATA = {
+export const TREATMENT_DATA = {
   hair: {
     title: "Hair Treatments",
     description:
@@ -975,110 +975,19 @@ const TREATMENT_DATA = {
 
 const TreatmentDetailPage = ({ onBookAppointment }) => {
   const { treatmentId } = useParams();
-  const [isLoading, setIsLoading] = useState(false);
   const treatment = TREATMENT_DATA[treatmentId];
 
-  // Handle loading when treatmentId changes
   useEffect(() => {
-    setIsLoading(true);
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1500); // Show loader for 1 second
-
-    return () => clearTimeout(timer);
-  }, [treatmentId]);
+    if (treatment) {
+      document.title = `${treatment.title} in Gurugram | Elaria Esthetique`;
+    }
+  }, [treatment]);
 
   const handleBookAppointment = () => {
     if (onBookAppointment) {
       onBookAppointment();
     }
   };
-
-  // Wellness-themed loader component
-  const WellnessLoader = () => (
-    <div className="min-h-screen bg-gradient-to-br from-[#001b3d] via-[#002952] to-[#003d7a] flex items-center justify-center relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-20 h-20 bg-[#efae4c]/20 rounded-full blur-xl"></div>
-        <div className="absolute top-40 right-16 w-16 h-16 bg-white/10 rounded-full blur-lg"></div>
-        <div className="absolute bottom-20 left-1/4 w-12 h-12 bg-[#efae4c]/30 rounded-full blur-md"></div>
-      </div>
-
-      {/* Loader Content */}
-      <div className="relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8"
-        >
-          {/* Spinning wellness symbols */}
-          <div className="relative w-24 h-24 mx-auto mb-6">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 border-4 border-[#efae4c]/30 rounded-full"
-            />
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-2 border-4 border-transparent border-t-[#efae4c] rounded-full"
-            />
-            <motion.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <span className="text-4xl text-[#efae4c]">🧘‍♀️</span>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            Loading Treatment Information
-          </h2>
-          <p className="text-gray-300 text-lg">
-            Loading personalized treatment information...
-          </p>
-        </motion.div>
-
-        {/* Animated dots */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
-          className="flex justify-center gap-2 mt-8"
-        >
-          {[0, 1, 2].map((index) => (
-            <motion.div
-              key={index}
-              animate={{
-                scale: [1, 1.2, 1],
-                opacity: [0.5, 1, 0.5],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                delay: index * 0.2,
-                ease: "easeInOut",
-              }}
-              className="w-3 h-3 bg-[#efae4c] rounded-full"
-            />
-          ))}
-        </motion.div>
-      </div>
-    </div>
-  );
-
-  // Show loader during loading state
-  if (isLoading) {
-    return <WellnessLoader />;
-  }
 
   // Show not found page if treatment doesn't exist
   if (!treatment) {
@@ -1158,7 +1067,7 @@ const TreatmentDetailPage = ({ onBookAppointment }) => {
               transition={{ delay: 0.6, duration: 0.8 }}
               className="text-5xl md:text-7xl font-bold mb-8 leading-tight"
             >
-              {treatment.title}
+              {treatment.title} in Gurugram
             </motion.h1>
 
             <motion.p

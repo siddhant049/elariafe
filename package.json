@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:spa": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview --host"
+    "preview": "node scripts/serve-dist.mjs"
   },
   "dependencies": {
     "@ant-design/icons": "^6.1.0",

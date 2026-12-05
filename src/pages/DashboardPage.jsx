@@ -57,6 +57,7 @@ import {
   CheckCircleOutlined as ValidIcon,
   HighlightOff as InvalidIcon,
   Visibility as LiveIcon,
+  Replay as ReplayIcon,
   ExpandMore as ExpandMoreIcon,
 } from "@mui/icons-material";
 import { DataGrid } from "@mui/x-data-grid";
@@ -77,6 +78,7 @@ import {
   getWhatsappLogs,
   getWhatsappTemplates,
   logout as logoutRequest,
+  retryFailedCampaign,
   saveWhatsappConfig,
   sendWhatsappMessage,
   updateNotification,
@@ -554,20 +556,24 @@ function StatCard({ icon: Icon, label, value, accent, tint = WHATSAPP_ACCENT, li
   );
 }
 
-function CampaignStatusChip({ status }) {
+function CampaignStatusChip({ status, failedCount = 0 }) {
+  const displayStatus =
+    status === "COMPLETED" && failedCount > 0 ? "PARTIAL FAILURE" : status.replace(/_/g, " ");
   const color =
-    status === "COMPLETED"
-      ? "success"
-      : status === "FAILED"
-        ? "error"
-        : status === "IN_PROGRESS"
-          ? "warning"
-          : "default";
+    status === "PARTIAL_FAILURE" || (status === "COMPLETED" && failedCount > 0)
+      ? "warning"
+      : status === "COMPLETED"
+        ? "success"
+        : status === "FAILED"
+          ? "error"
+          : status === "IN_PROGRESS"
+            ? "warning"
+            : "default";
 
   return (
     <Chip
       size="small"
-      label={status.replace(/_/g, " ")}
+      label={displayStatus}
       color={color}
       variant="outlined"
       sx={{ fontWeight: 600, fontSize: "0.8rem" }}
@@ -617,12 +623,17 @@ const DashboardPage = () => {
   const [campaignsLoading, setCampaignsLoading] = useState(false);
   const [campaignOpen, setCampaignOpen] = useState(false);
   const [savingCampaign, setSavingCampaign] = useState(false);
+  const [retryOpen, setRetryOpen] = useState(false);
+  const [retryingCampaign, setRetryingCampaign] = useState(false);
+  const [retryTarget, setRetryTarget] = useState(null);
+  const [retryScheduledAt, setRetryScheduledAt] = useState(dayjs().add(5, "minute"));
   const [campaignForm, setCampaignForm] = useState(EMPTY_CAMPAIGN_FORM);
   const csvInputRef = useRef(null);
   const [templates, setTemplates] = useState([]);
   const [templatesLoading, setTemplatesLoading] = useState(false);
   const [templatesError, setTemplatesError] = useState(null);
   const [templateOpen, setTemplateOpen] = useState(false);
+  const [viewTemplate, setViewTemplate] = useState(null);
   const [savingTemplate, setSavingTemplate] = useState(false);
   const [templateForm, setTemplateForm] = useState(EMPTY_TEMPLATE_FORM);
   const [configOpen, setConfigOpen] = useState(false);
@@ -765,7 +776,9 @@ const DashboardPage = () => {
 
         if (
           campaign &&
-          (campaign.status === "COMPLETED" || campaign.status === "FAILED")
+          (campaign.status === "COMPLETED" ||
+            campaign.status === "FAILED" ||
+            campaign.status === "PARTIAL_FAILURE")
         ) {
           stopLogsPolling();
           return;
@@ -1047,6 +1060,41 @@ const DashboardPage = () => {
       showToast(error.message || "Failed to schedule campaign", "error");
     } finally {
       setSavingCampaign(false);
+    }
+  };
+
+  const openRetryDialog = (campaign) => {
+    setRetryTarget(campaign);
+    setRetryScheduledAt(dayjs().add(5, "minute"));
+    setRetryOpen(true);
+  };
+
+  const handleRetryFailedCampaign = async () => {
+    if (!retryTarget?.id) return;
+
+    if (!retryScheduledAt) {
+      showToast("Scheduled time is required", "error");
+      return;
+    }
+
+    setRetryingCampaign(true);
+    try {
+      const result = await retryFailedCampaign(retryTarget.id, {
+        scheduledAt: dayjs(retryScheduledAt).toISOString(),
+      });
+      showToast(
+        `Retry scheduled for ${result.retryCount || 0} failed recipient(s)`
+      );
+      setRetryOpen(false);
+      setRetryTarget(null);
+      await refreshCampaignsAndLogs();
+      if (result?.campaign?.id) {
+        startLogsPolling(result.campaign.id, result.campaign.scheduledAt);
+      }
+    } catch (error) {
+      showToast(error.message || "Failed to schedule retry", "error");
+    } finally {
+      setRetryingCampaign(false);
     }
   };
 
@@ -1645,7 +1693,7 @@ const DashboardPage = () => {
                 <WhatsAppAccordionSection
                   icon={TemplateIcon}
                   title="Message Templates"
-                  subtitle="Approved WhatsApp templates synced with Twilio Content SID."
+                  subtitle="Click a template row to view the full message in a popup."
                   defaultExpanded={false}
                 >
                   {templatesLoading ? (
@@ -1687,51 +1735,74 @@ const DashboardPage = () => {
                     </Paper>
                   ) : (
                     <TableContainer sx={whatsappTableContainerSx}>
-                      <Table sx={{ tableLayout: "fixed", width: "100%" }}>
+                      <Table stickyHeader sx={{ tableLayout: "fixed", width: "100%" }}>
                         <TableHead>
                           <TableRow>
-                            {["Name", "Body", "Language", "Template SID", "Status"].map(
-                              (label) => (
-                                <TableCell
-                                  key={label}
-                                  sx={
-                                    label === "Body"
-                                      ? { width: "42%" }
-                                      : label === "Template SID"
-                                        ? { width: "18%" }
-                                        : undefined
-                                  }
-                                >
-                                  {label}
-                                </TableCell>
-                              )
-                            )}
+                            {[
+                              { label: "Name", width: "18%" },
+                              { label: "Body", width: "36%" },
+                              { label: "Language", width: "10%" },
+                              { label: "Template SID", width: "22%" },
+                              { label: "Status", width: "10%" },
+                            ].map(({ label, width }) => (
+                              <TableCell key={label} sx={{ width, fontWeight: 700 }}>
+                                {label}
+                              </TableCell>
+                            ))}
                           </TableRow>
                         </TableHead>
                         <TableBody>
                           {templates.map((tpl) => (
-                            <TableRow key={tpl.id} hover>
-                              <TableCell sx={{ width: "12%", verticalAlign: "top" }}>
-                                <Typography fontWeight={700} color="primary.main">
+                            <TableRow
+                              key={tpl.id}
+                              hover
+                              onClick={() => setViewTemplate(tpl)}
+                              sx={{ cursor: "pointer" }}
+                            >
+                              <TableCell
+                                sx={{
+                                  width: "18%",
+                                  maxWidth: 0,
+                                  verticalAlign: "middle",
+                                  py: 1.25,
+                                }}
+                              >
+                                <Typography
+                                  fontWeight={700}
+                                  color="primary.main"
+                                  sx={{
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
+                                    whiteSpace: "nowrap",
+                                  }}
+                                >
                                   {tpl.name}
                                 </Typography>
                               </TableCell>
-                              <TableCell sx={{ width: "42%", verticalAlign: "top" }}>
+                              <TableCell
+                                sx={{
+                                  width: "36%",
+                                  maxWidth: 0,
+                                  verticalAlign: "middle",
+                                  py: 1.25,
+                                }}
+                              >
                                 <Typography
                                   variant="body2"
                                   color="text.secondary"
-                                  component="div"
                                   sx={{
-                                    whiteSpace: "pre-wrap",
+                                    display: "-webkit-box",
+                                    WebkitLineClamp: 2,
+                                    WebkitBoxOrient: "vertical",
+                                    overflow: "hidden",
+                                    lineHeight: 1.5,
                                     wordBreak: "break-word",
-                                    lineHeight: 1.6,
-                                    overflow: "visible",
                                   }}
                                 >
                                   {tpl.body}
                                 </Typography>
                               </TableCell>
-                              <TableCell sx={{ verticalAlign: "top" }}>
+                              <TableCell sx={{ verticalAlign: "middle", py: 1.25 }}>
                                 <Chip
                                   size="small"
                                   label={(tpl.language || "en").toUpperCase()}
@@ -1739,19 +1810,28 @@ const DashboardPage = () => {
                                   sx={{ fontWeight: 600 }}
                                 />
                               </TableCell>
-                              <TableCell sx={{ verticalAlign: "top" }}>
+                              <TableCell
+                                sx={{
+                                  verticalAlign: "middle",
+                                  py: 1.25,
+                                  maxWidth: 0,
+                                  overflow: "hidden",
+                                }}
+                              >
                                 <Typography
                                   variant="body2"
                                   sx={{
                                     fontFamily: "monospace",
                                     color: "text.secondary",
-                                    wordBreak: "break-all",
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
+                                    whiteSpace: "nowrap",
                                   }}
                                 >
                                   {tpl.templateSid || "—"}
                                 </Typography>
                               </TableCell>
-                              <TableCell sx={{ verticalAlign: "top" }}>
+                              <TableCell sx={{ verticalAlign: "middle", py: 1.25 }}>
                                 <Chip
                                   size="small"
                                   label={tpl.isActive ? "Active" : "Inactive"}
@@ -1811,6 +1891,7 @@ const DashboardPage = () => {
                               "Sent",
                               "Failed",
                               "Template",
+                              "Actions",
                             ].map((label) => (
                               <TableCell key={label}>{label}</TableCell>
                             ))}
@@ -1820,7 +1901,10 @@ const DashboardPage = () => {
                           {campaigns.map((c) => (
                             <TableRow key={c.id} hover>
                               <TableCell>
-                                <CampaignStatusChip status={c.status} />
+                                <CampaignStatusChip
+                                  status={c.status}
+                                  failedCount={c.failedCount || 0}
+                                />
                               </TableCell>
                               <TableCell sx={{ whiteSpace: "nowrap" }}>
                                 <Typography variant="body2" fontWeight={500}>
@@ -1854,6 +1938,28 @@ const DashboardPage = () => {
                                 <Typography variant="body2" fontWeight={600}>
                                   {c.templateName || c.contentSid || "—"}
                                 </Typography>
+                              </TableCell>
+                              <TableCell sx={{ whiteSpace: "nowrap" }}>
+                                {(c.failedCount || 0) > 0 &&
+                                ["COMPLETED", "FAILED", "PARTIAL_FAILURE"].includes(
+                                  c.status
+                                ) ? (
+                                  <Button
+                                    size="small"
+                                    variant="outlined"
+                                    startIcon={<ReplayIcon />}
+                                    onClick={() => openRetryDialog(c)}
+                                    sx={{
+                                      borderColor: WHATSAPP_ACCENT,
+                                      color: WHATSAPP_ACCENT,
+                                      fontWeight: 700,
+                                    }}
+                                  >
+                                    Reschedule failed
+                                  </Button>
+                                ) : (
+                                  "—"
+                                )}
                               </TableCell>
                             </TableRow>
                           ))}
@@ -1918,11 +2024,24 @@ const DashboardPage = () => {
                               <Chip
                                 size="small"
                                 label={params.value}
-                                color={params.value === "SUCCESS" ? "success" : "error"}
+                                color={
+                                  params.value === "SUCCESS"
+                                    ? "success"
+                                    : params.value === "ACCEPTED"
+                                      ? "warning"
+                                      : "error"
+                                }
                                 variant="filled"
                                 sx={{ fontWeight: 700 }}
                               />
                             ),
+                          },
+                          {
+                            field: "errorMessage",
+                            headerName: "Delivery detail",
+                            flex: 1,
+                            minWidth: 180,
+                            valueGetter: (_v, row) => row.errorMessage || "—",
                           },
                           {
                             field: "contentSid",
@@ -2432,6 +2551,153 @@ const DashboardPage = () => {
             >
               {savingCampaign ? "Scheduling..." : "Schedule Campaign"}
             </Button>
+          </DialogActions>
+        </Dialog>
+
+        <Dialog
+          open={retryOpen}
+          onClose={() => {
+            setRetryOpen(false);
+            setRetryTarget(null);
+          }}
+          fullWidth
+          maxWidth="sm"
+        >
+          <DialogTitle sx={{ fontWeight: 700 }}>
+            Reschedule failed recipients
+          </DialogTitle>
+          <DialogContent>
+            <Stack spacing={2.5} sx={{ mt: 0.5 }}>
+              <Typography variant="body2" color="text.secondary">
+                {retryTarget
+                  ? `Retry ${retryTarget.failedCount || 0} failed number(s) from "${retryTarget.templateName || "campaign"}" using the same template.`
+                  : "Select a campaign to retry failed numbers."}
+              </Typography>
+              <DateTimePicker
+                label="Reschedule at"
+                value={retryScheduledAt}
+                onChange={(value) => setRetryScheduledAt(value)}
+                slotProps={{ textField: { fullWidth: true, required: true } }}
+              />
+            </Stack>
+          </DialogContent>
+          <DialogActions sx={{ px: 3, pb: 2.5 }}>
+            <Button
+              onClick={() => {
+                setRetryOpen(false);
+                setRetryTarget(null);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              color="secondary"
+              startIcon={<ReplayIcon />}
+              onClick={handleRetryFailedCampaign}
+              disabled={retryingCampaign}
+            >
+              {retryingCampaign ? "Scheduling..." : "Reschedule failed"}
+            </Button>
+          </DialogActions>
+        </Dialog>
+
+        <Dialog
+          open={Boolean(viewTemplate)}
+          onClose={() => setViewTemplate(null)}
+          fullWidth
+          maxWidth="sm"
+        >
+          <DialogTitle sx={{ fontWeight: 700, pb: 1 }}>
+            <Stack direction="row" spacing={1.25} alignItems="center">
+              <TemplateIcon sx={{ color: WHATSAPP_ACCENT }} />
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="h6" fontWeight={700} noWrap>
+                  {viewTemplate?.name || "Template"}
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Full WhatsApp template details
+                </Typography>
+              </Box>
+            </Stack>
+          </DialogTitle>
+          <DialogContent dividers>
+            <Stack spacing={2}>
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                <Chip
+                  size="small"
+                  label={(viewTemplate?.language || "en").toUpperCase()}
+                  variant="outlined"
+                  sx={{ fontWeight: 600 }}
+                />
+                <Chip
+                  size="small"
+                  label={viewTemplate?.isActive ? "Active" : "Inactive"}
+                  color={viewTemplate?.isActive ? "success" : "default"}
+                  variant={viewTemplate?.isActive ? "filled" : "outlined"}
+                  sx={{ fontWeight: 600 }}
+                />
+              </Stack>
+
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  fontWeight={700}
+                  display="block"
+                  mb={0.75}
+                >
+                  MESSAGE BODY
+                </Typography>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: WHATSAPP_LIGHT,
+                    border: "1px solid rgba(18, 140, 126, 0.18)",
+                    maxHeight: "50vh",
+                    overflow: "auto",
+                  }}
+                >
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      whiteSpace: "pre-wrap",
+                      wordBreak: "break-word",
+                      lineHeight: 1.65,
+                    }}
+                  >
+                    {viewTemplate?.body || "—"}
+                  </Typography>
+                </Paper>
+              </Box>
+
+              <Box>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  fontWeight={700}
+                  display="block"
+                  mb={0.5}
+                >
+                  TEMPLATE SID
+                </Typography>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontFamily: "monospace",
+                    wordBreak: "break-all",
+                    color: "text.secondary",
+                  }}
+                >
+                  {viewTemplate?.templateSid || "—"}
+                </Typography>
+              </Box>
+            </Stack>
+          </DialogContent>
+          <DialogActions sx={{ px: 3, pb: 2.5 }}>
+            <Button onClick={() => setViewTemplate(null)}>Close</Button>
           </DialogActions>
         </Dialog>
 

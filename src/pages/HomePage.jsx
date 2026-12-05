@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import HeroSection from "../components/homepage/HeroSection";
 import CentreGallerySection from "../components/homepage/CentreGallerySection";
 import CategorySection from "../components/homepage/CategorySection";
@@ -13,6 +13,11 @@ import Footer from "../components/homepage/Footer";
 import NotificationPopup from "../components/homepage/NotificationPopup";
 
 const HomePage = ({ onBookAppointment }) => {
+  useEffect(() => {
+    document.title =
+      "Elaria Esthetique — Skin & Hair Clinic in Gurugram | Feel Beautiful. Be Elaria";
+  }, []);
+
   return (
     <div className="min-h-screen bg-white">
       <style>{`

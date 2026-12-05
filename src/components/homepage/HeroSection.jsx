@@ -117,7 +117,7 @@ const HeroSection = ({ onBookAppointment }) => {
             </h1>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white md:text-[1.14rem]">
-              Discover expert-led skin and hair care in Sector 47, Gurugram
+              Discover Doctor-led Aesthetic skin and hair clinic in Sector 47, Gurugram
               within a calming clinic environment focused on refined results,
               comfort, and confidence.
             </p>
@@ -153,7 +153,7 @@ const HeroSection = ({ onBookAppointment }) => {
               ))}
             </div>
 
-            <div className="mt-12 grid max-w-2xl gap-4 sm:grid-cols-3">
+            {/* <div className="mt-12 grid max-w-2xl gap-4 sm:grid-cols-3">
               {keyMetrics.map((metric, index) => {
                 const Icon = metric.icon;
                 return (
@@ -172,7 +172,7 @@ const HeroSection = ({ onBookAppointment }) => {
               </motion.div>
                 );
               })}
-            </div>
+            </div> */}
           </motion.div>
 
           <motion.div
@@ -241,7 +241,7 @@ const HeroSection = ({ onBookAppointment }) => {
                       <p className="text-[10px] uppercase tracking-[0.3em] text-[rgb(246_243_239)]">
                         Care Philosophy
                       </p>
-                      <p className="text-sm font-medium text-white">98% Satisfaction</p>
+                      <p className="text-sm font-medium text-white"></p>
                     </div>
                     <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
               <motion.div

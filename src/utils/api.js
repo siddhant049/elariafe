@@ -149,6 +149,13 @@ export async function createCampaign(payload) {
   });
 }
 
+export async function retryFailedCampaign(campaignId, payload = {}) {
+  return request(`/api/messaging/campaigns/${campaignId}/retry-failed`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
 export async function getMessageLogs(params = {}) {
   const query = new URLSearchParams();
   if (params.campaignId) query.set("campaignId", params.campaignId);

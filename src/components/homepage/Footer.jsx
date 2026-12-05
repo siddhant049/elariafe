@@ -25,7 +25,7 @@ const Footer = () => {
                 </div>
               </div>
               <p className="text-secondary-400 text-sm leading-relaxed mb-6">
-                Premium aesthetic treatments for timeless beauty and confidence. Experience the art of transformation.
+                Premium aesthetic treatments in Gurugram for timeless beauty and confidence. Experience the art of transformation.
               </p>
               <div className="flex gap-4">
                 <a
@@ -112,7 +112,7 @@ const Footer = () => {
                 <p className="leading-relaxed">
                   1st Floor, Sector 47, Malibu Town
                   <br />
-                  Gurgaon, Haryana 122002
+                  Gurugram, Haryana 122002
                 </p>
               </div>
             </div>

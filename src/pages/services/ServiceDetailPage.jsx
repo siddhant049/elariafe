@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -159,7 +159,7 @@ const CATEGORY_VISUALS = {
 };
 
 // Service data with detailed information
-const SERVICE_DATA = {
+export const SERVICE_DATA = {
   // Hair Treatments
   "qr678-treatment": {
     name: "QR678 Treatment",
@@ -3385,6 +3385,12 @@ const ServiceDetailPage = ({ onBookAppointment }) => {
   const { serviceId } = useParams();
   const service = SERVICE_DATA[serviceId];
 
+  useEffect(() => {
+    if (service) {
+      document.title = `${service.name} in Gurugram | Elaria Esthetique`;
+    }
+  }, [service]);
+
   if (!service) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#fcfaf7] px-6">
@@ -3516,7 +3522,7 @@ const ServiceDetailPage = ({ onBookAppointment }) => {
               </div>
 
               <h1 className="mt-8 text-5xl font-light leading-[0.92] tracking-[-0.06em] text-white md:text-7xl xl:text-[6rem]">
-                {service.name}
+                {service.name} in Gurugram
               </h1>
 
               <p className="mt-7 max-w-3xl text-lg leading-8 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] md:text-[1.12rem]">

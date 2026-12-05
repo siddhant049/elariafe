@@ -56,7 +56,7 @@ const CentreGallerySection = () => {
           </p>
           <h2 className="mt-4 text-[1.9rem] font-light tracking-[-0.03em] text-slate-900 md:text-[2.4rem]">
             A glimpse into the calm, elegant spaces where your treatment journey
-            begins.
+            in Gurugram begins.
           </h2>
         </motion.div>
 

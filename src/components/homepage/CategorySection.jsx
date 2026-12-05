@@ -141,13 +141,13 @@ const CategorySection = () => {
               Treatments
             </p>
             <h2 className="mt-4 text-3xl font-light leading-[0.98] tracking-[-0.04em] text-slate-900 md:text-5xl">
-            Indulge in Treatments crafted around your unique needs.
+            Indulge in treatments in Gurugram, crafted around your unique needs.
             </h2>
           </div>
 
           <div className="lg:pl-8">
             <p className="max-w-2xl text-base leading-7 text-slate-600">
-            Explore diverse wellness treatment options at Elaria Esthetiques and choose the care path that best aligns with your concerns, goals, and desired results.
+            Explore diverse wellness treatment options at Elaria Esthetique in Gurugram and choose the care path that best aligns with your concerns, goals, and desired results.
             </p>
           </div>
         </motion.div>

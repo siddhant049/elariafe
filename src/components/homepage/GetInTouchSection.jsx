@@ -44,7 +44,7 @@ const GetInTouchSection = () => {
             Tell us your concern and we will guide you personally.
           </h2>
           <p className="mt-4 max-w-xl text-base leading-7 text-white/72">
-            Share your details and our clinic team will call you back to help
+            Share your details and our clinic team in Gurugram will call you back to help
             you understand which treatments fit your goals best.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
