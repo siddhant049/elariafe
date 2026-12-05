@@ -229,7 +229,7 @@ const AnswerBlock = ({ block }) => {
 
     case "contact":
       return (
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-[1fr_1.5fr_1fr]">
           {block.items.map((item) => (
             <a
               key={item.label}
@@ -241,7 +241,7 @@ const AnswerBlock = ({ block }) => {
               <span className="block text-[10px] uppercase tracking-[0.26em] text-[#9a7b52]">
                 {item.label}
               </span>
-              <span className="mt-1 block break-all text-sm font-medium text-[#10233f]">
+              <span className="mt-1 block break-words text-sm font-medium text-[#10233f]">
                 {item.value}
               </span>
             </a>
