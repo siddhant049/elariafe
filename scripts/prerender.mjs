@@ -11,6 +11,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+// Must be set before the server bundle loads: antd picks its CSS class prefix
+// from NODE_ENV ("css-dev-only-…" vs "css-…"). If the prerendered HTML uses the
+// dev prefix, the browser's production styles never match and inputs/selects
+// show up unstyled.
+process.env.NODE_ENV = "production";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
