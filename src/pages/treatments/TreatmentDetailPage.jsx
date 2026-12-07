@@ -1,69 +1,81 @@
 import React, { useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Button, Card, Col, Row } from "antd";
 import {
-  ArrowLeftOutlined,
+  ArrowRightOutlined,
+  CheckOutlined,
   ClockCircleOutlined,
-  CheckCircleOutlined,
-  StarFilled,
+  EnvironmentOutlined,
   PhoneOutlined,
+  StarFilled,
 } from "@ant-design/icons";
+import { resolveTreatmentParam, treatmentPath } from "../../treatmentRoutes";
+import { servicePath } from "../../serviceRoutes";
+import hairImg from "../../assets/images/treatments/hair.jpg";
+import skinImg from "../../assets/images/treatments/skin.jpg";
+import acneImg from "../../assets/images/treatments/acne.jpg";
+import underEyeImg from "../../assets/images/treatments/under-eye.jpg";
+import pigmentationImg from "../../assets/images/treatments/pigmentation.jpg";
+import medifacialImg from "../../assets/images/treatments/medifacial.jpg";
+import antiAgingImg from "../../assets/images/treatments/anti-aging.jpg";
+import laserImg from "../../assets/images/treatments/laser.jpg";
+import bodyImg from "../../assets/images/treatments/body.jpg";
+import ayurvedaImg from "../../assets/images/treatments/ayurveda.jpg";
+
+const ease = [0.16, 1, 0.3, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-  },
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 };
 
-const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
 };
 
-const slideInLeft = {
-  hidden: { opacity: 0, x: -60 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-  },
+const TREATMENT_IMAGES = {
+  hair: hairImg,
+  "hair-thinning-hair-fall": hairImg,
+  dandruff: hairImg,
+  skin: skinImg,
+  "acne-scars": acneImg,
+  "under-eye": underEyeImg,
+  pigmentation: pigmentationImg,
+  medifacial: medifacialImg,
+  "anti-aging": antiAgingImg,
+  "mole-surgery": skinImg,
+  "stretch-marks-removal": skinImg,
+  "skin-infection-treatment": skinImg,
+  laser: laserImg,
+  ayurveda: ayurvedaImg,
+  "body-contouring": bodyImg,
+  "weight-loss-program": bodyImg,
+  "body-shaping-and-targeted-weight-loss-program": bodyImg,
+  "face-upliftment": antiAgingImg,
 };
 
-const slideInRight = {
-  hidden: { opacity: 0, x: 60 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+const CLINIC_PHONE_DISPLAY = "+91 92665 11393";
+const CLINIC_PHONE_HREF = "tel:+919266511393";
 
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+const JOURNEY = [
+  {
+    title: "Consultation",
+    text: "A doctor-led assessment of your concern, history and goals at our Sector 47 clinic.",
   },
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.3,
-    },
+  {
+    title: "Personalised plan",
+    text: "A clear plan with the right treatment, number of sessions and expected timeline.",
   },
-};
+  {
+    title: "Treatment",
+    text: "Sessions delivered with medical-grade technology in a calm, hygienic setting.",
+  },
+  {
+    title: "Follow-up care",
+    text: "Progress reviews and aftercare guidance so your results last.",
+  },
+];
 
 // Mapping of treatment names to service IDs
 const getServiceIdFromTreatment = (treatmentName) => {
@@ -240,13 +252,13 @@ export const TREATMENT_DATA = {
         name: "Hair Thinning / Hair Fall",
         description:
           "Regrowth-focused solutions for hair fall, thinning, reduced density, and weakened follicles.",
-        path: "/treatment/hair-thinning-hair-fall",
+        path: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
       },
       {
         name: "Dandruff",
         description:
           "Scalp-focused correction for buildup, flaking, irritation, and dandruff-linked imbalance.",
-        path: "/treatment/dandruff",
+        path: "/treatment/dandruff-treatment-in-gurugram",
       },
     ],
     rating: 4.8,
@@ -864,19 +876,19 @@ export const TREATMENT_DATA = {
         name: "Weight Loss Program",
         description:
           "Structured body contouring support for clients focused on reduction-led treatments and guided weight-management plans.",
-        path: "/treatment/weight-loss-program",
+        path: "/treatment/weight-loss-program-in-gurugram",
       },
       {
         name: "Body Shaping and Targeted Weight Loss Program",
         description:
           "Contour-focused treatments designed for sculpting, definition, and targeted reshaping in selected body areas.",
-        path: "/treatment/body-shaping-and-targeted-weight-loss-program",
+        path: "/treatment/body-shaping-and-targeted-weight-loss-program-in-gurugram",
       },
       {
         name: "Face Upliftment",
         description:
           "Lifting-focused facial contour care designed for clients seeking firmer, more defined, and refined facial support.",
-        path: "/treatment/face-upliftment",
+        path: "/treatment/face-upliftment-in-gurugram",
       },
     ],
     rating: 4.6,
@@ -974,8 +986,9 @@ export const TREATMENT_DATA = {
 };
 
 const TreatmentDetailPage = ({ onBookAppointment }) => {
-  const { treatmentId } = useParams();
-  const treatment = TREATMENT_DATA[treatmentId];
+  const { treatmentSlug } = useParams();
+  const { id: treatmentId, legacy } = resolveTreatmentParam(treatmentSlug);
+  const treatment = treatmentId ? TREATMENT_DATA[treatmentId] : null;
 
   useEffect(() => {
     if (treatment) {
@@ -989,410 +1002,362 @@ const TreatmentDetailPage = ({ onBookAppointment }) => {
     }
   };
 
-  // Show not found page if treatment doesn't exist
+  // Old URLs like /treatment/skin move to /treatment/skin-treatments-in-gurugram.
+  if (treatment && legacy) {
+    return <Navigate to={treatmentPath(treatmentId)} replace />;
+  }
+
   if (!treatment) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-[#fbf8f4] px-6 pt-32">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">
-            Treatment Not Found
+          <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
+            Page not found
+          </p>
+          <h2 className="mt-4 text-3xl font-light text-[#10233f]">
+            We couldn&apos;t find that treatment
           </h2>
-          <Link to="/">
-            <Button type="primary">Go Home</Button>
+          <Link
+            to="/"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#10233f] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1b3558]"
+          >
+            Go to homepage <ArrowRightOutlined />
           </Link>
         </div>
       </div>
     );
   }
 
+  const heroImage = TREATMENT_IMAGES[treatmentId] || skinImg;
+  const options = treatment.subServices.map((service) => ({
+    ...service,
+    to: service.path || servicePath(getServiceIdFromTreatment(service.name)),
+    isCategory: Boolean(service.path),
+  }));
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        {/* Background with gradient and pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#001b3d] via-[#002952] to-[#003d7a]">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#efae4c]/10 to-transparent"></div>
-          <div
-            className="absolute inset-0 opacity-40"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            }}
-          ></div>
-        </div>
+    <div className="bg-[#fbf8f4]">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-[#10233f] px-6 pb-20 pt-40 lg:pb-24 lg:pt-44">
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
+            backgroundSize: "110px 110px",
+          }}
+        />
+        <div className="absolute -right-40 top-10 h-[28rem] w-[28rem] rounded-full bg-[#d6b384]/10 blur-3xl" />
 
-        {/* Floating elements */}
-        <div className="absolute top-20 left-10 w-20 h-20 bg-[#efae4c]/20 rounded-full blur-xl"></div>
-        <div className="absolute top-40 right-16 w-16 h-16 bg-white/10 rounded-full blur-lg"></div>
-        <div className="absolute bottom-20 left-1/4 w-12 h-12 bg-[#efae4c]/30 rounded-full blur-md"></div>
-
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={fadeUp}
-            className="text-center text-white max-w-5xl mx-auto"
+            variants={stagger}
+            className="text-white"
           >
-            {/* <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="mb-8"
+            <motion.nav
+              variants={fadeUp}
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs text-white/55"
             >
-              <Link
-                to="/"
-                className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-[#efae4c] hover:bg-white/20 transition-all duration-300 border border-white/20"
-              >
-                <ArrowLeftOutlined className="mr-2" />
-                Back to Home
+              <Link to="/" className="transition hover:text-[#d6b384]">
+                Home
               </Link>
-            </motion.div> */}
+              <span>/</span>
+              <span>Treatments</span>
+              <span>/</span>
+              <span className="text-[#d6b384]">{treatment.title}</span>
+            </motion.nav>
 
-            {/* <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="mb-6"
+            <motion.p
+              variants={fadeUp}
+              className="mt-8 text-[11px] uppercase tracking-[0.35em] text-[#d6b384]"
             >
-              <div className="inline-flex items-center gap-3 px-4 py-2 bg-[#efae4c]/20 rounded-full mb-6 backdrop-blur-sm border border-[#efae4c]/30">
-                <span className="text-2xl">✨</span>
-                <span className="text-sm font-medium text-[#efae4c]">
-                  Premium Treatment
-                </span>
-              </div>
-            </motion.div> */}
+              Elaria Esthetique · Sector 47, Gurugram
+            </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-              className="text-5xl md:text-7xl font-bold mb-8 leading-tight"
+              variants={fadeUp}
+              className="mt-4 text-4xl font-light leading-[1.08] tracking-[-0.03em] md:text-5xl lg:text-6xl"
             >
-              {treatment.title} in Gurugram
+              {treatment.title}{" "}
+              <span className="text-[#d6b384]">in Gurugram</span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-              className="text-xl md:text-2xl text-gray-200 max-w-4xl mx-auto leading-relaxed mb-12"
+              variants={fadeUp}
+              className="mt-6 max-w-xl text-base leading-7 text-white/72 md:text-lg md:leading-8"
             >
               {treatment.description}
             </motion.p>
 
-            {/* <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.0, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={handleBookAppointment}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#efae4c] px-7 py-3.5 text-sm font-semibold text-[#10233f] shadow-[0_14px_30px_rgba(239,174,76,0.25)] transition hover:bg-[#f3bd69]"
+              >
+                Book Consultation <ArrowRightOutlined />
+              </button>
+              <a
+                href={CLINIC_PHONE_HREF}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium text-white transition hover:border-[#d6b384] hover:text-[#d6b384]"
+              >
+                <PhoneOutlined /> {CLINIC_PHONE_DISPLAY}
+              </a>
+            </motion.div>
+
+            <motion.dl
+              variants={fadeUp}
+              className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-8"
             >
-              <div className="flex items-center gap-6 text-gray-300">
-                <div className="flex items-center gap-2">
-                  <ClockCircleOutlined className="text-[#efae4c]" />
-                  <span className="font-medium">{treatment.duration}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <StarFilled className="text-yellow-400" />
-                  <span className="font-medium">
-                    {treatment.rating} ({treatment.reviews} reviews)
-                  </span>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.2em] text-white/45">
+                  Session
+                </dt>
+                <dd className="mt-2 flex items-center gap-2 text-sm text-white md:text-base">
+                  <ClockCircleOutlined className="text-[#d6b384]" />
+                  {treatment.duration}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.2em] text-white/45">
+                  Rating
+                </dt>
+                <dd className="mt-2 flex items-center gap-2 text-sm text-white md:text-base">
+                  <StarFilled className="text-[#efae4c]" />
+                  {treatment.rating}
+                  <span className="text-white/50">({treatment.reviews})</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.2em] text-white/45">
+                  Options
+                </dt>
+                <dd className="mt-2 text-sm text-white md:text-base">
+                  {options.length} {options.length === 1 ? "treatment" : "treatments"}
+                </dd>
+              </div>
+            </motion.dl>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease, delay: 0.15 }}
+            className="relative mx-auto w-full max-w-md lg:max-w-none"
+          >
+            <div className="absolute -inset-3 rounded-[36px] border border-[#d6b384]/25" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] bg-white/5 shadow-[0_40px_80px_rgba(0,0,0,0.35)]">
+              <img
+                src={heroImage}
+                alt={`${treatment.title} at Elaria Esthetique, Gurugram`}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#10233f]/70 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-2xl bg-white/12 p-4 text-white backdrop-blur-md">
+                <EnvironmentOutlined className="text-lg text-[#d6b384]" />
+                <div className="text-sm leading-5">
+                  <div className="font-medium">Doctor-led care</div>
+                  <div className="text-white/70">Malibu Town, Sector 47, Gurugram</div>
                 </div>
               </div>
-            </motion.div> */}
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Treatment Details */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
-        {/* Background decorative elements */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-[#efae4c]/5 rounded-full blur-3xl -translate-x-48 -translate-y-48"></div>
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#001b3d]/5 rounded-full blur-3xl translate-x-40 translate-y-40"></div>
+      {/* Treatment options */}
+      <section className="px-6 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+          >
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
+                {options.some((o) => o.isCategory) ? "Choose your concern" : "Treatments we offer"}
+              </p>
+              <h2 className="mt-4 max-w-2xl text-3xl font-light leading-tight tracking-[-0.03em] text-[#10233f] md:text-4xl">
+                Explore {treatment.title.toLowerCase()} at our Gurugram clinic
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-slate-500">
+              Select a treatment to see how it works, who it suits and what to
+              expect. Not sure which is right for you? Our doctors will guide you.
+            </p>
+          </motion.div>
 
-        <div className="container mx-auto px-6 relative z-10">
-          <Row gutter={[40, 40]}>
-            {/* Main Content */}
-            <Col xs={24} lg={16}>
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={staggerContainer}
-              >
-                {/* Overview Card */}
-                <motion.div variants={fadeUp} className="mb-12">
-                  <Card className="shadow-2xl border-0 overflow-hidden bg-gradient-to-br from-white to-gray-50">
-                    {/* Header Section */}
-                    <div className="relative bg-gradient-to-r from-[#001b3d] to-[#002952] p-8 text-white">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#efae4c]/20 rounded-full blur-2xl -translate-y-8 translate-x-8"></div>
-                      <div className="relative z-10">
-                        <div className="flex items-center justify-between mb-6">
-                          <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 bg-[#efae4c]/20 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-[#efae4c]/30">
-                              <span className="text-4xl">✨</span>
-                            </div>
-                            <div>
-                              <h2 className="text-3xl font-bold mb-2">
-                                Treatment Overview
-                              </h2>
-                              <div className="flex flex-wrap items-center gap-6 text-sm">
-                                <div className="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
-                                  <ClockCircleOutlined className="text-[#efae4c]" />
-                                  <span>{treatment.duration}</span>
-                                </div>
-                                <div className="flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm">
-                                  <StarFilled className="text-yellow-400" />
-                                  <span>
-                                    {treatment.rating} ({treatment.reviews}{" "}
-                                    reviews)
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="p-8 space-y-12">
-                      {/* Key Benefits - Full Width Prominent Section */}
-                      <motion.div variants={fadeUp} className="relative">
-                        <div className="bg-gradient-to-r from-[#efae4c]/10 via-[#efae4c]/5 to-transparent p-8 rounded-3xl border border-[#efae4c]/20">
-                          {/* Background decorative elements */}
-                          <div className="absolute top-4 right-4 w-24 h-24 bg-[#efae4c]/20 rounded-full blur-2xl"></div>
-                          <div className="absolute bottom-4 left-4 w-16 h-16 bg-[#001b3d]/10 rounded-full blur-xl"></div>
-
-                          <div className="relative z-10">
-                            <div className="flex items-center gap-4 mb-8">
-                              <div className="w-12 h-12 bg-gradient-to-br from-[#efae4c] to-[#d89b3e] rounded-2xl flex items-center justify-center shadow-lg">
-                                <span className="text-2xl text-white">✓</span>
-                              </div>
-                              <div>
-                                <h3 className="text-2xl font-bold text-gray-800 mb-1">
-                                  Key Benefits
-                                </h3>
-                                <p className="text-gray-600 text-sm">
-                                  Discover what makes this treatment exceptional
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                              {treatment.benefits.map((benefit, index) => (
-                                <motion.div
-                                  key={index}
-                                  initial={{ opacity: 0, y: 20 }}
-                                  whileInView={{ opacity: 1, y: 0 }}
-                                  transition={{ delay: index * 0.1 }}
-                                  whileHover={{ y: -2 }}
-                                  className="group"
-                                >
-                                  <div className="bg-white/70 backdrop-blur-sm p-6 rounded-2xl border border-white/50 shadow-sm hover:shadow-md transition-all duration-300 group-hover:bg-white/90">
-                                    <div className="flex items-start gap-4">
-                                      <div className="w-3 h-3 bg-gradient-to-r from-[#efae4c] to-[#d89b3e] rounded-full mt-2 flex-shrink-0 shadow-sm"></div>
-                                      <span className="text-gray-800 font-medium leading-relaxed">
-                                        {benefit}
-                                      </span>
-                                    </div>
-                                  </div>
-                                </motion.div>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </motion.div>
-
-                      {/* Available Services - Enhanced Grid Layout */}
-                      <motion.div variants={fadeUp}>
-                        <div className="flex items-center gap-4 mb-8">
-                          <div className="w-12 h-12 bg-gradient-to-br from-[#001b3d] to-[#002952] rounded-2xl flex items-center justify-center shadow-lg">
-                            <span className="text-2xl text-white">⚡</span>
-                          </div>
-                          <div>
-                            <h3 className="text-2xl font-bold text-gray-800 mb-1">
-                              Available Services
-                            </h3>
-                            <p className="text-gray-600 text-sm">
-                              Explore our comprehensive range of specialized
-                              treatments
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-                          {treatment.subServices.map((service, index) => {
-                            const destinationPath =
-                              service.path ||
-                              `/service/${getServiceIdFromTreatment(service.name)}`;
-
-                            return (
-                              <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{
-                                  delay: index * 0.1,
-                                  duration: 0.5,
-                                }}
-                                whileHover={{ y: -4 }}
-                                className="group"
-                              >
-                                <Link
-                                  to={destinationPath}
-                                  className="block h-full"
-                                >
-                                  <Card className="h-full border-2 border-gray-100 hover:border-[#efae4c] transition-all duration-300 bg-gradient-to-br from-white to-gray-50/30 overflow-hidden relative">
-                                    {/* Decorative corner accent */}
-                                    <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-[#efae4c]/10 to-transparent rounded-bl-full transform translate-x-6 -translate-y-6 group-hover:translate-x-4 group-hover:-translate-y-4 transition-transform duration-300" />
-
-                                    <div className="relative z-10">
-                                      {/* Icon circle */}
-                                      <motion.div
-                                        className="w-12 h-12 rounded-full bg-gradient-to-br from-[#efae4c]/20 to-[#efae4c]/5 flex items-center justify-center mb-4 group-hover:from-[#efae4c] group-hover:to-[#d69a3c] transition-all duration-300"
-                                        whileHover={{ rotate: 360 }}
-                                        transition={{ duration: 0.6 }}
-                                      >
-                                        <ArrowLeftOutlined className="text-[#efae4c] transform rotate-180 group-hover:text-white transition-colors duration-300" />
-                                      </motion.div>
-
-                                      <h4 className="font-bold text-gray-900 text-xl leading-tight mb-3 group-hover:text-[#001b3d] transition-colors duration-300">
-                                        {service.name}
-                                      </h4>
-
-                                      {/* Divider line */}
-                                      <motion.div
-                                        className="h-0.5 bg-gradient-to-r from-[#efae4c] to-transparent mb-4 origin-left"
-                                        initial={{ scaleX: 0 }}
-                                        whileInView={{ scaleX: 1 }}
-                                        transition={{
-                                          delay: index * 0.1 + 0.3,
-                                          duration: 0.5,
-                                        }}
-                                      />
-
-                                      <motion.div
-                                        className="flex items-center text-[#efae4c] text-sm font-semibold group-hover:text-[#001b3d] transition-colors duration-300"
-                                        whileHover={{ x: 4 }}
-                                        transition={{ duration: 0.2 }}
-                                      >
-                                        <span>Explore Service</span>
-                                        <motion.span
-                                          className="ml-2"
-                                          animate={{ x: [0, 4, 0] }}
-                                          transition={{
-                                            duration: 1.5,
-                                            repeat: Infinity,
-                                            ease: "easeInOut",
-                                          }}
-                                        >
-                                          →
-                                        </motion.span>
-                                      </motion.div>
-                                    </div>
-
-                                    {/* Bottom gradient accent */}
-                                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#efae4c]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                                  </Card>
-                                </Link>
-                              </motion.div>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    </div>
-                  </Card>
-                </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={stagger}
+            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {options.map((service, index) => (
+              <motion.div key={service.name} variants={fadeUp}>
+                <Link
+                  to={service.to}
+                  className="group flex h-full flex-col rounded-[26px] border border-[#ece3d6] bg-white p-7 shadow-[0_10px_30px_rgba(16,35,63,0.04)] transition duration-300 hover:-translate-y-1 hover:border-[#d6b384] hover:shadow-[0_24px_50px_rgba(16,35,63,0.10)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium tracking-[0.2em] text-[#d6b384]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#ece3d6] text-[#10233f] transition duration-300 group-hover:border-[#10233f] group-hover:bg-[#10233f] group-hover:text-white">
+                      <ArrowRightOutlined className="-rotate-45 transition duration-300 group-hover:rotate-0" />
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-medium leading-snug text-[#10233f]">
+                    {service.name}
+                  </h3>
+                  {service.description && (
+                    <p className="mt-3 flex-1 text-sm leading-6 text-slate-500">
+                      {service.description}
+                    </p>
+                  )}
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#9a7b52] transition group-hover:text-[#10233f]">
+                    {service.isCategory ? "View treatments" : "Explore treatment"}
+                    <ArrowRightOutlined className="text-xs transition group-hover:translate-x-1" />
+                  </span>
+                </Link>
               </motion.div>
-            </Col>
-
-            {/* Sidebar */}
-            <Col xs={24} lg={8}>
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-              >
-                <div className="sticky top-24 space-y-6">
-                  {/* Main Booking Card */}
-                  <Card className="shadow-2xl border-0 overflow-hidden bg-gradient-to-br from-[#001b3d] to-[#002952] text-white">
-                    <div className="relative p-8 text-center">
-                      {/* Background decorative elements */}
-                      <div className="absolute top-0 left-0 w-20 h-20 bg-[#efae4c]/20 rounded-full blur-xl"></div>
-                      <div className="absolute bottom-0 right-0 w-16 h-16 bg-white/10 rounded-full blur-lg"></div>
-
-                      <div className="relative z-10">
-                        <div className="w-16 h-16 bg-[#efae4c]/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-6 border border-[#efae4c]/30">
-                          <PhoneOutlined className="text-2xl text-[#efae4c]" />
-                        </div>
-
-                        <h3 className="text-2xl font-bold mb-4">
-                          Ready to Transform?
-                        </h3>
-                        <p className="text-gray-200 mb-8 leading-relaxed">
-                          Book a consultation and discover how{" "}
-                          <span className="text-[#efae4c] font-semibold">
-                            {treatment.title.toLowerCase()}
-                          </span>{" "}
-                          can help you achieve your beauty goals.
-                        </p>
-
-                        <Button
-                          type="primary"
-                          size="large"
-                          onClick={handleBookAppointment}
-                          className="w-full bg-[#efae4c] hover:bg-[#d89b3e] border-none h-14 font-bold text-lg mb-4 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
-                        >
-                          <PhoneOutlined className="mr-2" />
-                          Book Consultation
-                        </Button>
-
-                        <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-                          <div className="text-sm text-gray-200 mb-2 font-medium">
-                            ✨ Free initial consultation
-                          </div>
-                          <div className="text-xs text-gray-300">
-                            No obligation • Personalized assessment
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Card>
-
-                  {/* Additional Info Card */}
-                  <Card className="shadow-xl border-0 bg-gradient-to-br from-white to-gray-50 p-6">
-                    <div className="text-center">
-                      <div className="w-12 h-12 bg-[#efae4c]/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                        <span className="text-2xl">🏆</span>
-                      </div>
-                      <h4 className="font-bold text-gray-800 mb-2">
-                        Why Choose Us?
-                      </h4>
-                      <ul className="text-sm text-gray-600 space-y-2">
-                        <li className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 bg-[#efae4c] rounded-full"></div>
-                          Expert medical professionals
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 bg-[#efae4c] rounded-full"></div>
-                          State-of-the-art technology
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 bg-[#efae4c] rounded-full"></div>
-                          Personalized treatment plans
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 bg-[#efae4c] rounded-full"></div>
-                          Proven results & satisfaction
-                        </li>
-                      </ul>
-                    </div>
-                  </Card>
-                </div>
-              </motion.div>
-            </Col>
-          </Row>
+            ))}
+          </motion.div>
         </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="px-6 pb-20 lg:pb-24">
+        <div className="mx-auto grid max-w-7xl gap-10 rounded-[34px] bg-white p-8 shadow-[0_20px_60px_rgba(16,35,63,0.06)] md:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={fadeUp}
+          >
+            <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
+              Benefits
+            </p>
+            <h2 className="mt-4 text-3xl font-light leading-tight tracking-[-0.03em] text-[#10233f] md:text-4xl">
+              What {treatment.title.toLowerCase()} can do for you
+            </h2>
+            <p className="mt-5 text-sm leading-6 text-slate-500">
+              Every plan at Elaria Esthetique is built around your skin, hair or
+              body goals, after a consultation with our doctors in Gurugram.
+            </p>
+          </motion.div>
+
+          <motion.ul
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={stagger}
+            className="grid gap-4 sm:grid-cols-2"
+          >
+            {treatment.benefits.map((benefit) => (
+              <motion.li
+                key={benefit}
+                variants={fadeUp}
+                className="flex items-start gap-4 rounded-2xl border border-[#f0e8dc] bg-[#fbf8f4] p-5"
+              >
+                <span className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#10233f] text-xs text-[#d6b384]">
+                  <CheckOutlined />
+                </span>
+                <span className="text-[15px] leading-6 text-[#10233f]">{benefit}</span>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+      </section>
+
+      {/* Journey */}
+      <section className="px-6 pb-20 lg:pb-24">
+        <div className="mx-auto max-w-7xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={fadeUp}
+            className="text-center"
+          >
+            <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
+              Your journey
+            </p>
+            <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-light leading-tight tracking-[-0.03em] text-[#10233f] md:text-4xl">
+              How treatment works at Elaria Esthetique
+            </h2>
+          </motion.div>
+
+          <motion.ol
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={stagger}
+            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {JOURNEY.map((step, index) => (
+              <motion.li
+                key={step.title}
+                variants={fadeUp}
+                className="relative rounded-[26px] border border-[#ece3d6] bg-white p-7"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#10233f] text-sm font-medium text-[#d6b384]">
+                  {index + 1}
+                </span>
+                <h3 className="mt-5 text-lg font-medium text-[#10233f]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-500">{step.text}</p>
+              </motion.li>
+            ))}
+          </motion.ol>
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="px-6 pb-24">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeUp}
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-[34px] bg-[#10233f] px-8 py-14 text-white md:px-14"
+        >
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#d6b384]/15 blur-3xl" />
+          <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-[11px] uppercase tracking-[0.35em] text-[#d6b384]">
+                Book a consultation
+              </p>
+              <h2 className="mt-4 text-3xl font-light leading-tight tracking-[-0.03em] md:text-4xl">
+                Start your {treatment.title.toLowerCase()} journey in Gurugram
+              </h2>
+              <p className="mt-4 text-sm leading-6 text-white/70">
+                1st Floor, Malibu Shopping Arcade, Malibu Town, Sector 47, Gurugram ·
+                Open daily, 10:30 AM – 8:00 PM
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={handleBookAppointment}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#efae4c] px-7 py-3.5 text-sm font-semibold text-[#10233f] transition hover:bg-[#f3bd69]"
+              >
+                Book Consultation <ArrowRightOutlined />
+              </button>
+              <a
+                href={CLINIC_PHONE_HREF}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium text-white transition hover:border-[#d6b384] hover:text-[#d6b384]"
+              >
+                <PhoneOutlined /> Call us
+              </a>
+            </div>
+          </div>
+        </motion.div>
       </section>
     </div>
   );

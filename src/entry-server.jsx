@@ -6,6 +6,9 @@ import { StaticRouter } from "react-router-dom";
 import App from "./App.jsx";
 
 export { getPageMeta, getPublicRoutes, clinicJsonLd, SITE_URL, SITE_NAME, OG_IMAGE } from "./seo.js";
+export { legacyTreatmentRedirects } from "./treatmentRoutes.js";
+export { legacyServiceRedirects } from "./serviceRoutes.js";
+export { SERVICE_DATA } from "./pages/services/ServiceDetailPage.jsx";
 
 export const render = (url) =>
   renderToString(

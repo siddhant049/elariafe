@@ -747,13 +747,13 @@ const App = () => {
           element={<HomePage onBookAppointment={handleBookAppointment} />}
         />
         <Route
-          path="/treatment/:treatmentId"
+          path="/treatment/:treatmentSlug"
           element={
             <TreatmentDetailPage onBookAppointment={handleBookAppointment} />
           }
         />
         <Route
-          path="/service/:serviceId"
+          path="/service/:serviceSlug"
           element={
             <ServiceDetailPage onBookAppointment={handleBookAppointment} />
           }

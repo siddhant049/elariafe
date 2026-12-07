@@ -1,23 +1,27 @@
 import React, { useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowLeftOutlined,
-  CheckCircleOutlined,
+  ArrowRightOutlined,
+  CalendarOutlined,
+  CheckOutlined,
+  ClockCircleOutlined,
   PhoneOutlined,
-  UserOutlined,
   SafetyOutlined,
-  TrophyOutlined,
+  StarFilled,
 } from "@ant-design/icons";
-import hairImage from "../../assets/images/hair.jpg";
-import skinImage from "../../assets/images/skin.jpg";
-import acneImage from "../../assets/images/acne.jpg";
-import underEyesImage from "../../assets/images/under_eyes.png";
-import pigmentationImage from "../../assets/images/pigmentation.png";
-import medifacialImage from "../../assets/images/medifacial.png";
-import antiAgingImage from "../../assets/images/anti_aging.png";
-import laserImage from "../../assets/images/laser.png";
-import bodyContouringImage from "../../assets/images/slimming.png";
+import { resolveServiceParam, servicePath } from "../../serviceRoutes";
+import hairImage from "../../assets/images/treatments/hair.jpg";
+import skinImage from "../../assets/images/treatments/skin.jpg";
+import acneImage from "../../assets/images/treatments/acne.jpg";
+import underEyesImage from "../../assets/images/treatments/under-eye.jpg";
+import pigmentationImage from "../../assets/images/treatments/pigmentation.jpg";
+import medifacialImage from "../../assets/images/treatments/medifacial.jpg";
+import antiAgingImage from "../../assets/images/treatments/anti-aging.jpg";
+import laserImage from "../../assets/images/treatments/laser.jpg";
+import bodyContouringImage from "../../assets/images/treatments/body.jpg";
+import ayurvedaImage from "../../assets/images/treatments/ayurveda.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -127,7 +131,7 @@ const CATEGORY_VISUALS = {
     highlights: ["Technology-led", "Targeted care", "Refined results"],
   },
   Ayurveda: {
-    image: skinImage,
+    image: ayurvedaImage,
     badge: "Ayurvedic Wellness Care",
     highlights: ["Deep relaxation", "Traditional ritual", "Restorative balance"],
   },
@@ -147,7 +151,7 @@ const CATEGORY_VISUALS = {
     highlights: ["Shape definition", "Target zones", "Contour refinement"],
   },
   "Face Upliftment": {
-    image: bodyContouringImage,
+    image: antiAgingImage,
     badge: "Lift And Firmness Care",
     highlights: ["Facial lift", "Contour support", "Firmness refinement"],
   },
@@ -164,7 +168,7 @@ export const SERVICE_DATA = {
   "qr678-treatment": {
     name: "QR678 Treatment",
     category: "Hair Thinning / Hair Fall",
-    categoryPath: "/treatment/hair-thinning-hair-fall",
+    categoryPath: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
     description:
       "QR678 is a revolutionary peptide-based hair restoration treatment that uses advanced biotechnology to combat hair loss at the cellular level. This innovative therapy targets the root causes of hair thinning and baldness by stimulating dormant hair follicles and promoting healthy hair growth cycles.",
     duration: "45-60 mins",
@@ -217,7 +221,7 @@ export const SERVICE_DATA = {
   "prp-hair-treatment": {
     name: "PRP Hair Treatment",
     category: "Hair Thinning / Hair Fall",
-    categoryPath: "/treatment/hair-thinning-hair-fall",
+    categoryPath: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
     description:
       "PRP hair treatment uses platelet-rich plasma from your own blood to support follicle activity, reduce shedding, and encourage healthier regrowth in thinning areas.",
     duration: "45-60 mins",
@@ -261,7 +265,7 @@ export const SERVICE_DATA = {
   "exosome-hair-treatment": {
     name: "Exosome Hair Treatment",
     category: "Hair Thinning / Hair Fall",
-    categoryPath: "/treatment/hair-thinning-hair-fall",
+    categoryPath: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
     description:
       "Exosome hair treatment offers advanced regenerative scalp support to improve follicle signaling, recovery, and the overall conditions needed for stronger regrowth.",
     duration: "50-75 mins",
@@ -304,7 +308,7 @@ export const SERVICE_DATA = {
   "hair-growth-boosters": {
     name: "Hair Growth Boosters",
     category: "Hair Thinning / Hair Fall",
-    categoryPath: "/treatment/hair-thinning-hair-fall",
+    categoryPath: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
     description:
       "Advanced hair growth acceleration treatment combining potent nutrient formulations, growth factors, and cutting-edge delivery systems to stimulate dormant follicles and promote rapid, healthy hair regeneration.",
     duration: "30-45 mins",
@@ -357,7 +361,7 @@ export const SERVICE_DATA = {
   "gfc-therapy": {
     name: "GFC Therapy",
     category: "Hair Thinning / Hair Fall",
-    categoryPath: "/treatment/hair-thinning-hair-fall",
+    categoryPath: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
     description:
       "GFC (Growth Factor Concentrate) Therapy represents the pinnacle of regenerative hair restoration, utilizing advanced stem cell-derived growth factors to rejuvenate aging hair follicles and stimulate natural hair regeneration at the cellular level.",
     duration: "50-70 mins",
@@ -414,7 +418,7 @@ export const SERVICE_DATA = {
   "specialized-hair-exams": {
     name: "Specialized Hair Exams",
     category: "Hair Thinning / Hair Fall",
-    categoryPath: "/treatment/hair-thinning-hair-fall",
+    categoryPath: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
     description:
       "Comprehensive scalp analysis and hair health assessment to identify underlying causes of hair loss and scalp conditions.",
     duration: "45-60 mins",
@@ -457,7 +461,7 @@ export const SERVICE_DATA = {
   "scalp-peel-treatment": {
     name: "Scalp Peel Treatment",
     category: "Dandruff",
-    categoryPath: "/treatment/dandruff",
+    categoryPath: "/treatment/dandruff-treatment-in-gurugram",
     description:
       "Medical-grade exfoliation treatment that removes buildup and promotes healthy scalp environment for optimal hair growth.",
     duration: "40-50 mins",
@@ -500,7 +504,7 @@ export const SERVICE_DATA = {
   "acne-scar-treatment": {
     name: "Acne Scar Treatment",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Advanced scar revision techniques including laser therapy, chemical peels, and microneedling to reduce acne scarring and improve skin texture.",
     duration: "60-90 mins",
@@ -542,7 +546,7 @@ export const SERVICE_DATA = {
   "xanthelasma-removal": {
     name: "Xanthelasma Removal",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Safe and effective removal of cholesterol deposits around the eyes using advanced surgical and non-surgical techniques.",
     duration: "45-60 mins",
@@ -584,7 +588,7 @@ export const SERVICE_DATA = {
   "freckle-treatment": {
     name: "Freckle Treatment",
     category: "Pigmentation Solutions",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "Advanced laser and chemical treatments to reduce or eliminate freckles and sun spots, restoring even skin tone.",
     duration: "30-45 mins",
@@ -625,7 +629,7 @@ export const SERVICE_DATA = {
   "depigmentation-peels": {
     name: "Depigmentation Peels",
     category: "Pigmentation Solutions",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "Medical-grade chemical peels designed to lighten pigmentation and even out skin tone through controlled exfoliation.",
     duration: "45-60 mins",
@@ -667,7 +671,7 @@ export const SERVICE_DATA = {
   "cosmelan-depigmentation": {
     name: "Cosmelan Depigmentation",
     category: "Pigmentation Solutions",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "Professional depigmentation treatment that inhibits melanin production and brightens the skin using advanced formulations.",
     duration: "60-90 mins (initial) + home care",
@@ -709,7 +713,7 @@ export const SERVICE_DATA = {
   "glow-brightening-peel": {
     name: "Glow Brightening Peel",
     category: "Pigmentation Solutions",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "Gentle exfoliating treatment that removes dead skin cells and reveals brighter, more radiant skin through controlled chemical exfoliation.",
     duration: "45-60 mins",
@@ -750,7 +754,7 @@ export const SERVICE_DATA = {
   "dermapen-for-pigmentation": {
     name: "Dermapen for Pigmentation",
     category: "Pigmentation Solutions",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "Microneedling treatment with targeted serums to address localized pigmentation issues and improve skin tone.",
     duration: "60-75 mins",
@@ -791,7 +795,7 @@ export const SERVICE_DATA = {
   "prp-vampire-facial": {
     name: "PRP Vampire Facial",
     category: "Pigmentation Solutions",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "PRP (Platelet-Rich Plasma) Vampire Facial is a revolutionary natural skin rejuvenation treatment that harnesses your body's own healing powers. This treatment uses concentrated platelets from your blood to stimulate collagen production, tissue regeneration, and overall skin renewal for a youthful, radiant complexion.",
     duration: "75-90 mins",
@@ -856,7 +860,7 @@ export const SERVICE_DATA = {
   "skin-infections-treatment": {
     name: "Skin Infections Treatment",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Comprehensive treatment for bacterial, fungal, and viral skin infections with appropriate medical interventions and advanced therapies.",
     duration: "30-45 mins",
@@ -899,7 +903,7 @@ export const SERVICE_DATA = {
   "melasma-treatment": {
     name: "Melasma Treatment",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Targeted treatment for hormonal pigmentation using combination therapies including chemical peels, laser treatments, and topical medications.",
     duration: "45-60 mins",
@@ -942,7 +946,7 @@ export const SERVICE_DATA = {
   "mole-surgery": {
     name: "Mole Surgery",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Precise surgical removal of moles with minimal scarring using advanced excision techniques and cosmetic closure methods.",
     duration: "30-45 mins",
@@ -984,7 +988,7 @@ export const SERVICE_DATA = {
   "skin-tag-removal": {
     name: "Skin Tag Removal",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Quick and painless removal of skin tags using cryotherapy, electrocautery, or surgical excision with minimal discomfort and downtime.",
     duration: "15-30 mins",
@@ -1026,7 +1030,7 @@ export const SERVICE_DATA = {
   "laser-mole-treatment": {
     name: "Laser Mole Treatment",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Non-surgical laser treatment for mole removal with precise targeting and minimal downtime using advanced laser technology.",
     duration: "20-40 mins",
@@ -1068,7 +1072,7 @@ export const SERVICE_DATA = {
   "wart-cautery": {
     name: "Wart Cautery",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Electrocautery treatment for wart removal ensuring complete eradication and preventing recurrence using controlled heat application.",
     duration: "15-30 mins",
@@ -1110,7 +1114,7 @@ export const SERVICE_DATA = {
   "dermapen-skin-treatment": {
     name: "Dermapen Treatment",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Advanced microneedling treatment using automated pen technology to rejuvenate skin, reduce scars, and improve skin texture.",
     duration: "45-60 mins",
@@ -1153,7 +1157,7 @@ export const SERVICE_DATA = {
   "stretch-marks-treatment": {
     name: "Stretch Marks Treatment",
     category: "Skin Treatments",
-    categoryPath: "/treatment/skin",
+    categoryPath: "/treatment/skin-treatments-in-gurugram",
     description:
       "Comprehensive treatment for stretch marks using combination therapies including microneedling, laser, and topical treatments.",
     duration: "45-75 mins",
@@ -1197,7 +1201,7 @@ export const SERVICE_DATA = {
   "acne-peels": {
     name: "Acne Peels",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Medical-grade chemical peels specifically formulated for acne treatment, helping to unclog pores, reduce breakouts, and improve skin clarity.",
     duration: "30-45 mins",
@@ -1240,7 +1244,7 @@ export const SERVICE_DATA = {
   "advanced-acne-treatments": {
     name: "Advanced Acne Treatments",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Comprehensive acne treatment combining multiple modalities including extractions, light therapy, and targeted medications for severe acne cases.",
     duration: "45-60 mins",
@@ -1283,7 +1287,7 @@ export const SERVICE_DATA = {
   "carbon-peels": {
     name: "Carbon Peels",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Laser-assisted carbon peel treatment that deeply cleanses pores, reduces oil production, and improves skin texture using carbon particles and laser energy.",
     duration: "30-45 mins",
@@ -1326,7 +1330,7 @@ export const SERVICE_DATA = {
   "chemical-peels-acne": {
     name: "Chemical Peels for Acne",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Advanced chemical peeling treatments specifically formulated for acne-prone skin, utilizing medical-grade acids to exfoliate dead skin cells, unclog pores, reduce inflammation, and promote cellular regeneration for clearer, healthier skin.",
     duration: "30-45 mins",
@@ -1384,7 +1388,7 @@ export const SERVICE_DATA = {
   "derma-roller-acne": {
     name: "Derma Roller for Acne",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Microneedling treatment using sterile rollers to create micro-channels that improve product absorption and stimulate skin healing for acne treatment.",
     duration: "45-60 mins",
@@ -1426,7 +1430,7 @@ export const SERVICE_DATA = {
   "fractional-laser-acne": {
     name: "Fractional Laser for Acne",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Advanced fractional laser technology that targets acne scars and active breakouts, promoting skin regeneration and collagen production.",
     duration: "45-60 mins",
@@ -1469,7 +1473,7 @@ export const SERVICE_DATA = {
   "radiofrequency-microneedling": {
     name: "Radiofrequency Microneedling",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Advanced treatment combining microneedling with radiofrequency energy to treat acne scars, improve skin texture, and stimulate deep collagen production.",
     duration: "60-75 mins",
@@ -1512,7 +1516,7 @@ export const SERVICE_DATA = {
   "acne-cleanup-facial": {
     name: "Acne Cleanup Facial",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Specialized facial treatment designed for acne-prone skin, combining deep cleansing, extractions, and therapeutic products to control breakouts.",
     duration: "60-75 mins",
@@ -1556,7 +1560,7 @@ export const SERVICE_DATA = {
   "laser-freckles-treatment": {
     name: "Laser for Freckles",
     category: "Acne and Scars",
-    categoryPath: "/treatment/acne-scars",
+    categoryPath: "/treatment/acne-scars-treatment-in-gurugram",
     description:
       "Precision laser treatment targeting freckles and pigmentation, using specific wavelengths to break down melanin deposits for even skin tone.",
     duration: "20-40 mins",
@@ -1599,7 +1603,7 @@ export const SERVICE_DATA = {
   "microneedling-radiofrequency-stretch-marks": {
     name: "Microneedling Radiofrequency for Stretch Marks",
     category: "Stretch Marks Removal",
-    categoryPath: "/treatment/stretch-marks-removal",
+    categoryPath: "/treatment/stretch-marks-removal-in-gurugram",
     description:
       "Advanced combination treatment using radiofrequency energy with microneedling to treat stretch marks and improve skin texture and elasticity.",
     duration: "60-75 mins",
@@ -1643,7 +1647,7 @@ export const SERVICE_DATA = {
   "dark-circles-removal": {
     name: "Dark Circles Removal",
     category: "Under Eyes Services",
-    categoryPath: "/treatment/under-eyes",
+    categoryPath: "/treatment/under-eye-treatment-in-gurugram",
     description:
       "Comprehensive treatment targeting dark circles under eyes using advanced techniques including laser therapy, chemical peels, and topical treatments.",
     duration: "30-45 mins",
@@ -1686,7 +1690,7 @@ export const SERVICE_DATA = {
   "under-eye-rejuvenation": {
     name: "Under Eye Rejuvenation",
     category: "Under Eyes Services",
-    categoryPath: "/treatment/under-eyes",
+    categoryPath: "/treatment/under-eye-treatment-in-gurugram",
     description:
       "Complete under eye rejuvenation treatment combining multiple modalities to reduce wrinkles, dark circles, and signs of aging around the delicate eye area.",
     duration: "45-60 mins",
@@ -1729,7 +1733,7 @@ export const SERVICE_DATA = {
   "under-eye-boosters": {
     name: "Under Eye Boosters",
     category: "Under Eyes Services",
-    categoryPath: "/treatment/under-eyes",
+    categoryPath: "/treatment/under-eye-treatment-in-gurugram",
     description:
       "Specialized injectable treatments using hyaluronic acid and vitamins to plump, hydrate, and rejuvenate the under eye area for a refreshed appearance.",
     duration: "30-45 mins",
@@ -1772,7 +1776,7 @@ export const SERVICE_DATA = {
   "hydrafacial-basic": {
     name: "HydraFacial Basic",
     category: "Pigmentation",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "HydraFacial is a revolutionary, non-invasive skin resurfacing treatment that combines cleansing, exfoliation, extraction, hydration, and antioxidant protection simultaneously. This patented Vortex-Fusion delivery system provides deeper product penetration and superior results compared to traditional facials.",
     duration: "30-45 mins",
@@ -1828,7 +1832,7 @@ export const SERVICE_DATA = {
   "hydrafacial-elite": {
     name: "HydraFacial Elite",
     category: "Pigmentation",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "Advanced hydradermabrasion treatment with lymphatic drainage and booster serums for comprehensive skin rejuvenation and brightening.",
     duration: "45-60 mins",
@@ -1870,7 +1874,7 @@ export const SERVICE_DATA = {
   "skin-boosters-pigmentation": {
     name: "Skin Boosters for Pigmentation",
     category: "Pigmentation",
-    categoryPath: "/treatment/pigmentation",
+    categoryPath: "/treatment/pigmentation-treatment-in-gurugram",
     description:
       "Injectable skin boosters containing hyaluronic acid and brightening agents to hydrate, plump, and reduce pigmentation from within.",
     duration: "30-45 mins",
@@ -1914,7 +1918,7 @@ export const SERVICE_DATA = {
   "diamond-polishing": {
     name: "Diamond Polishing",
     category: "Medifacial",
-    categoryPath: "/treatment/medifacial",
+    categoryPath: "/treatment/medifacial-in-gurugram",
     description:
       "Advanced diamond tip microdermabrasion treatment that gently exfoliates dead skin cells, revealing smoother, brighter, and more radiant skin.",
     duration: "45-60 mins",
@@ -1956,7 +1960,7 @@ export const SERVICE_DATA = {
   "oxy-facials": {
     name: "OxyFacials",
     category: "Medifacial",
-    categoryPath: "/treatment/medifacial",
+    categoryPath: "/treatment/medifacial-in-gurugram",
     description:
       "Oxygen-infused facial treatment that delivers concentrated oxygen and nutrients deep into the skin for rejuvenation and brightening effects.",
     duration: "45-60 mins",
@@ -1998,7 +2002,7 @@ export const SERVICE_DATA = {
   "oxyglow-treatment": {
     name: "Oxyglow Treatment",
     category: "Medifacial",
-    categoryPath: "/treatment/medifacial",
+    categoryPath: "/treatment/medifacial-in-gurugram",
     description:
       "Premium oxygen facial combining oxygen infusion with brightening serums and LED therapy for maximum skin illumination and rejuvenation.",
     duration: "60-75 mins",
@@ -2040,7 +2044,7 @@ export const SERVICE_DATA = {
   "instabright-rejuvenation": {
     name: "InstaBright Rejuvenation",
     category: "Medifacial",
-    categoryPath: "/treatment/medifacial",
+    categoryPath: "/treatment/medifacial-in-gurugram",
     description:
       "Instant brightening facial treatment using advanced formulations and techniques to deliver immediate radiance and long-term skin improvement.",
     duration: "50-65 mins",
@@ -2082,7 +2086,7 @@ export const SERVICE_DATA = {
   "powerlift-medifacial": {
     name: "Powerlift Medifacial",
     category: "Medifacial",
-    categoryPath: "/treatment/medifacial",
+    categoryPath: "/treatment/medifacial-in-gurugram",
     description:
       "Advanced lifting facial treatment combining peptides, firming agents, and massage techniques for instant and progressive skin tightening effects.",
     duration: "75-90 mins",
@@ -2124,7 +2128,7 @@ export const SERVICE_DATA = {
   "power-glow-facial": {
     name: "Power Glow Facial",
     category: "Medifacial",
-    categoryPath: "/treatment/medifacial",
+    categoryPath: "/treatment/medifacial-in-gurugram",
     description:
       "High-performance facial treatment combining multiple brightening technologies and ingredients for maximum skin illumination and health.",
     duration: "60-75 mins",
@@ -2166,7 +2170,7 @@ export const SERVICE_DATA = {
   "iv-infusions-glow": {
     name: "IV Infusions for Glow",
     category: "Medifacial",
-    categoryPath: "/treatment/medifacial",
+    categoryPath: "/treatment/medifacial-in-gurugram",
     description:
       "Intravenous vitamin and nutrient infusions designed to enhance skin glow, health, and vitality from the inside out for comprehensive beauty benefits.",
     duration: "45-60 mins",
@@ -2209,7 +2213,7 @@ export const SERVICE_DATA = {
   "wrinkles-treatment": {
     name: "Wrinkles Treatment",
     category: "Anti Aging",
-    categoryPath: "/treatment/anti-aging",
+    categoryPath: "/treatment/anti-aging-treatment-in-gurugram",
     description:
       "Advanced wrinkle reduction treatment using FDA-approved neuromodulators (Botox/Dysport) to temporarily relax facial muscles that cause dynamic wrinkles. This non-surgical treatment smooths frown lines, crow's feet, and forehead wrinkles while maintaining natural facial expressions and preventing new wrinkle formation.",
     duration: "45-60 mins",
@@ -2273,7 +2277,7 @@ export const SERVICE_DATA = {
   "anti-aging-peels": {
     name: "Anti-aging Peels",
     category: "Anti Aging",
-    categoryPath: "/treatment/anti-aging",
+    categoryPath: "/treatment/anti-aging-treatment-in-gurugram",
     description:
       "Medical-grade chemical peels specifically formulated for mature skin to stimulate collagen production, reduce wrinkles, and improve skin elasticity.",
     duration: "45-60 mins",
@@ -2316,7 +2320,7 @@ export const SERVICE_DATA = {
   "collagen-boosters": {
     name: "Collagen Boosters",
     category: "Anti Aging",
-    categoryPath: "/treatment/anti-aging",
+    categoryPath: "/treatment/anti-aging-treatment-in-gurugram",
     description:
       "Advanced collagen-stimulating treatments including injectables, microneedling, and topical therapies to restore skin firmness and elasticity.",
     duration: "45-75 mins",
@@ -2359,7 +2363,7 @@ export const SERVICE_DATA = {
   "skin-tightening-treatment": {
     name: "Skin Tightening Treatment",
     category: "Anti Aging",
-    categoryPath: "/treatment/anti-aging",
+    categoryPath: "/treatment/anti-aging-treatment-in-gurugram",
     description:
       "Non-invasive skin tightening using radiofrequency, ultrasound, or laser technologies to lift and firm sagging skin for a more youthful appearance.",
     duration: "45-75 mins",
@@ -2403,7 +2407,7 @@ export const SERVICE_DATA = {
   "laser-hair-removal": {
     name: "Laser Hair Removal",
     category: "Laser",
-    categoryPath: "/treatment/laser",
+    categoryPath: "/treatment/laser-treatments-in-gurugram",
     description:
       "Professional laser hair removal using advanced diode laser technology to permanently reduce unwanted hair growth. The laser targets melanin in hair follicles, destroying them at the root while leaving surrounding skin undamaged.",
     duration: "30-60 mins",
@@ -2463,7 +2467,7 @@ export const SERVICE_DATA = {
   "laser-hair-reduction-females": {
     name: "Laser Hair Reduction for Females",
     category: "Laser",
-    categoryPath: "/treatment/laser",
+    categoryPath: "/treatment/laser-treatments-in-gurugram",
     description:
       "Specialized laser hair removal treatments designed specifically for female patients, addressing common areas of concern with gender-specific protocols.",
     duration: "45-75 mins",
@@ -2506,7 +2510,7 @@ export const SERVICE_DATA = {
   "laser-hair-reduction-males": {
     name: "Laser Hair Reduction for Males",
     category: "Laser",
-    categoryPath: "/treatment/laser",
+    categoryPath: "/treatment/laser-treatments-in-gurugram",
     description:
       "Advanced laser hair removal treatments tailored for male patients, addressing thicker hair and larger treatment areas with powerful, effective technology.",
     duration: "60-90 mins",
@@ -2548,7 +2552,7 @@ export const SERVICE_DATA = {
   "birthmark-removal": {
     name: "Birthmark Removal",
     category: "Laser",
-    categoryPath: "/treatment/laser",
+    categoryPath: "/treatment/laser-treatments-in-gurugram",
     description:
       "Precision laser treatment for safe and effective removal of various types of birthmarks, using advanced laser technology for optimal cosmetic results.",
     duration: "30-60 mins",
@@ -2590,7 +2594,7 @@ export const SERVICE_DATA = {
   "tattoo-removal": {
     name: "Tattoo Removal",
     category: "Laser",
-    categoryPath: "/treatment/laser",
+    categoryPath: "/treatment/laser-treatments-in-gurugram",
     description:
       "Advanced laser tattoo removal using Q-switched lasers to break down tattoo ink particles, allowing the body to naturally eliminate them over time.",
     duration: "30-60 mins",
@@ -2633,7 +2637,7 @@ export const SERVICE_DATA = {
   "laser-mole-removal": {
     name: "Laser Mole Removal",
     category: "Laser",
-    categoryPath: "/treatment/laser",
+    categoryPath: "/treatment/laser-treatments-in-gurugram",
     description:
       "Non-surgical laser treatment for mole removal using precise laser energy to safely eliminate moles with minimal scarring and downtime.",
     duration: "20-40 mins",
@@ -2675,7 +2679,7 @@ export const SERVICE_DATA = {
   "wart-removal-laser": {
     name: "Wart Removal Laser",
     category: "Laser",
-    categoryPath: "/treatment/laser",
+    categoryPath: "/treatment/laser-treatments-in-gurugram",
     description:
       "Advanced laser treatment for wart removal using focused laser energy to destroy wart tissue while preserving surrounding healthy skin.",
     duration: "15-30 mins",
@@ -2718,7 +2722,7 @@ export const SERVICE_DATA = {
   "potli-massage": {
     name: "Potli Massage",
     category: "Ayurveda",
-    categoryPath: "/treatment/ayurveda",
+    categoryPath: "/treatment/ayurveda-treatments-in-gurugram",
     description:
       "Potli Massage is a traditional warm herbal pouch massage designed to ease body stiffness, relax tired muscles, and create a deeply grounding wellness experience.",
     duration: "60-75 mins",
@@ -2759,7 +2763,7 @@ export const SERVICE_DATA = {
   "shirodhara-treatment": {
     name: "Shirodhara",
     category: "Ayurveda",
-    categoryPath: "/treatment/ayurveda",
+    categoryPath: "/treatment/ayurveda-treatments-in-gurugram",
     description:
       "Shirodhara is a traditional Ayurvedic relaxation ritual involving a steady stream of warm oil over the forehead to promote calmness and mental stillness.",
     duration: "45-60 mins",
@@ -2800,7 +2804,7 @@ export const SERVICE_DATA = {
   "full-body-massage": {
     name: "Full Body Massage",
     category: "Ayurveda",
-    categoryPath: "/treatment/ayurveda",
+    categoryPath: "/treatment/ayurveda-treatments-in-gurugram",
     description:
       "Full Body Massage is a restorative Ayurvedic wellness treatment focused on easing physical tension, supporting circulation, and improving overall relaxation.",
     duration: "60-90 mins",
@@ -2841,7 +2845,7 @@ export const SERVICE_DATA = {
   "udwarthanam-treatment": {
     name: "Udwarthanam",
     category: "Ayurveda",
-    categoryPath: "/treatment/ayurveda",
+    categoryPath: "/treatment/ayurveda-treatments-in-gurugram",
     description:
       "Udwarthanam is a traditional herbal powder massage that energizes the body, refreshes the skin surface, and supports a lighter overall feel.",
     duration: "45-60 mins",
@@ -2882,7 +2886,7 @@ export const SERVICE_DATA = {
   "fds-treatment": {
     name: "FDS",
     category: "Weight Loss Program",
-    categoryPath: "/treatment/weight-loss-program",
+    categoryPath: "/treatment/weight-loss-program-in-gurugram",
     description:
       "FDS is a slimming-focused body contouring treatment designed to support localized reduction, improve contour transitions, and build a more structured inch-loss plan.",
     duration: "45-60 mins",
@@ -2923,7 +2927,7 @@ export const SERVICE_DATA = {
   "nms-treatment": {
     name: "NMS",
     category: "Weight Loss Program",
-    categoryPath: "/treatment/weight-loss-program",
+    categoryPath: "/treatment/weight-loss-program-in-gurugram",
     description:
       "NMS is a guided body-management treatment approach aimed at supporting reduction-focused body contouring and more defined slimming plans.",
     duration: "45-60 mins",
@@ -2964,7 +2968,7 @@ export const SERVICE_DATA = {
   "lipo-laser-treatment": {
     name: "Lipo Laser",
     category: "Weight Loss Program",
-    categoryPath: "/treatment/weight-loss-program",
+    categoryPath: "/treatment/weight-loss-program-in-gurugram",
     description:
       "Lipo Laser is a non-surgical body contouring treatment that uses laser-based support for inch loss and visible refinement in localized stubborn areas.",
     duration: "45-75 mins",
@@ -3005,7 +3009,7 @@ export const SERVICE_DATA = {
   "tummy-tuck-treatment": {
     name: "Tummy Tuck",
     category: "Weight Loss Program",
-    categoryPath: "/treatment/weight-loss-program",
+    categoryPath: "/treatment/weight-loss-program-in-gurugram",
     description:
       "Tummy Tuck is an abdomen-focused contour correction option designed for clients seeking a more defined, refined, and flatter midsection appearance.",
     duration: "60-120 mins",
@@ -3046,7 +3050,7 @@ export const SERVICE_DATA = {
   "muscle-sculpt-treatment": {
     name: "Muscle Sculpt",
     category: "Body Shaping and Targeted Weight Loss Program",
-    categoryPath: "/treatment/body-shaping-and-targeted-weight-loss-program",
+    categoryPath: "/treatment/body-shaping-and-targeted-weight-loss-program-in-gurugram",
     description:
       "Muscle Sculpt is a definition-focused body shaping treatment designed to support a firmer, more athletic-looking contour in selected areas.",
     duration: "45-60 mins",
@@ -3087,7 +3091,7 @@ export const SERVICE_DATA = {
   "cryo-sculpt-treatment": {
     name: "Cryo Sculpt",
     category: "Body Shaping and Targeted Weight Loss Program",
-    categoryPath: "/treatment/body-shaping-and-targeted-weight-loss-program",
+    categoryPath: "/treatment/body-shaping-and-targeted-weight-loss-program-in-gurugram",
     description:
       "Cryo Sculpt is a cooling-based contour treatment created to refine selected stubborn pockets and support a cleaner, more sculpted body shape.",
     duration: "45-75 mins",
@@ -3128,7 +3132,7 @@ export const SERVICE_DATA = {
   "hifu-treatment": {
     name: "HIFU",
     category: "Face Upliftment",
-    categoryPath: "/treatment/face-upliftment",
+    categoryPath: "/treatment/face-upliftment-in-gurugram",
     description:
       "HIFU is a lifting-focused facial treatment that uses high-intensity focused ultrasound to support firmness, contour definition, and a more sculpted facial appearance.",
     duration: "45-75 mins",
@@ -3169,7 +3173,7 @@ export const SERVICE_DATA = {
   "weight-loss-treatments": {
     name: "Weight Loss Treatments",
     category: "Body Contouring",
-    categoryPath: "/treatment/body-contouring",
+    categoryPath: "/treatment/body-contouring-in-gurugram",
     description:
       "Comprehensive weight loss treatment combining advanced technologies, nutritional guidance, and lifestyle modifications for sustainable fat reduction.",
     duration: "60-90 mins",
@@ -3212,7 +3216,7 @@ export const SERVICE_DATA = {
   "cellulite-treatment": {
     name: "Cellulite Treatment",
     category: "Body Contouring",
-    categoryPath: "/treatment/body-contouring",
+    categoryPath: "/treatment/body-contouring-in-gurugram",
     description:
       "Advanced cellulite reduction treatment using combination therapies including massage, radiofrequency, and topical treatments to smooth skin texture.",
     duration: "45-75 mins",
@@ -3255,7 +3259,7 @@ export const SERVICE_DATA = {
   "cryolipolysis-treatment": {
     name: "Cryolipolysis Treatment",
     category: "Body Contouring",
-    categoryPath: "/treatment/body-contouring",
+    categoryPath: "/treatment/body-contouring-in-gurugram",
     description:
       "Non-invasive fat freezing technology that targets and eliminates stubborn fat cells through controlled cooling, resulting in permanent fat reduction.",
     duration: "45-75 mins",
@@ -3297,7 +3301,7 @@ export const SERVICE_DATA = {
   "body-shaping-treatment": {
     name: "Body Shaping Treatment",
     category: "Body Contouring",
-    categoryPath: "/treatment/body-contouring",
+    categoryPath: "/treatment/body-contouring-in-gurugram",
     description:
       "Comprehensive body contouring treatment combining multiple technologies and techniques to sculpt and shape the body for desired proportions.",
     duration: "75-120 mins",
@@ -3340,7 +3344,7 @@ export const SERVICE_DATA = {
   "fat-reduction-treatment": {
     name: "Fat Reduction Treatment",
     category: "Body Contouring",
-    categoryPath: "/treatment/body-contouring",
+    categoryPath: "/treatment/body-contouring-in-gurugram",
     description:
       "Advanced fat reduction treatment using ultrasound, radiofrequency, or injection technologies to eliminate stubborn fat deposits safely and effectively.",
     duration: "45-90 mins",
@@ -3381,9 +3385,32 @@ export const SERVICE_DATA = {
   },
 };
 
+const SERVICE_IDS = Object.keys(SERVICE_DATA);
+
+const Eyebrow = ({ children, light = false }) => (
+  <p
+    className={`text-[11px] uppercase tracking-[0.35em] ${
+      light ? "text-[#d6b384]" : "text-[#9a7b52]"
+    }`}
+  >
+    {children}
+  </p>
+);
+
+const SectionTitle = ({ children, light = false, className = "" }) => (
+  <h2
+    className={`mt-4 text-3xl font-light leading-tight tracking-[-0.03em] md:text-4xl ${
+      light ? "text-white" : "text-[#10233f]"
+    } ${className}`}
+  >
+    {children}
+  </h2>
+);
+
 const ServiceDetailPage = ({ onBookAppointment }) => {
-  const { serviceId } = useParams();
-  const service = SERVICE_DATA[serviceId];
+  const { serviceSlug } = useParams();
+  const { id: serviceId, legacy } = resolveServiceParam(serviceSlug, SERVICE_IDS);
+  const service = serviceId ? SERVICE_DATA[serviceId] : null;
 
   useEffect(() => {
     if (service) {
@@ -3391,22 +3418,28 @@ const ServiceDetailPage = ({ onBookAppointment }) => {
     }
   }, [service]);
 
+  // Old URLs like /service/acne-peels move to /service/acne-peels-in-gurugram.
+  if (service && legacy) {
+    return <Navigate to={servicePath(serviceId)} replace />;
+  }
+
   if (!service) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fcfaf7] px-6">
-        <div className="rounded-[32px] border border-[#e5d8c7] bg-white px-10 py-12 text-center shadow-[0_24px_70px_rgba(15,23,42,0.08)]">
-          <h2 className="mb-4 text-2xl font-semibold text-slate-900">
+      <div className="flex min-h-screen items-center justify-center bg-[#fbf8f4] px-6 pt-32">
+        <div className="text-center">
+          <Eyebrow>Page not found</Eyebrow>
+          <h2 className="mt-4 text-3xl font-light text-[#10233f]">
             Service Not Found
           </h2>
-          <p className="mx-auto max-w-md text-sm leading-7 text-slate-600">
+          <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-slate-500">
             The service you are looking for could not be found. Please return to
             the treatment pages and choose another service.
           </p>
           <Link
             to="/"
-            className="mt-8 inline-flex items-center justify-center rounded-full bg-[#10233f] px-6 py-3 text-sm font-medium tracking-[0.18em] text-white transition hover:bg-[#0c1b2f]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#10233f] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1b3558]"
           >
-            GO HOME
+            Go Home <ArrowRightOutlined />
           </Link>
         </div>
       </div>
@@ -3487,363 +3520,444 @@ const ServiceDetailPage = ({ onBookAppointment }) => {
     classifiedCare.before = classifiedCare.before.slice(0, splitIndex);
   }
 
+  const facts = [
+    { label: "Duration", value: service.duration, icon: <ClockCircleOutlined /> },
+    { label: "Sessions", value: service.sessions, icon: <CalendarOutlined /> },
+    {
+      label: "Rating",
+      value: `${service.rating} (${service.reviews} reviews)`,
+      icon: <StarFilled />,
+    },
+  ].filter((fact) => fact.value);
+
   return (
-    <div className="mt-10 min-h-screen bg-[#fcfaf7]">
-      <section className="relative overflow-hidden bg-[#07101a]">
+    <div className="bg-[#fbf8f4]">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-[#10233f] px-6 pb-20 pt-40 lg:pb-24 lg:pt-44">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: `url(${categoryVisual.image})` }}
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
+            backgroundSize: "110px 110px",
+          }}
         />
-        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(6,14,24,0.96),rgba(8,18,30,0.92),rgba(8,18,30,0.82))]" />
-        <div className="absolute left-[8%] top-[16%] h-60 w-60 rounded-full bg-[rgba(214,179,132,0.16)] blur-3xl" />
-        <div className="absolute bottom-[8%] right-[7%] h-72 w-72 rounded-full bg-[rgba(16,35,63,0.45)] blur-3xl" />
+        <div className="absolute -left-40 top-20 h-[26rem] w-[26rem] rounded-full bg-[#d6b384]/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-[1800px] px-6 pb-20 pt-28 lg:px-8 lg:pb-24 lg:pt-36">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
-            className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_420px] lg:items-end xl:gap-14"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+            className="text-white"
           >
-            <div className="max-w-4xl">
-              <Link
-                to={service.categoryPath}
-                className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-[11px] uppercase tracking-[0.32em] text-white/90 backdrop-blur-xl transition hover:border-[#d6b384]/45 hover:text-white"
-              >
-                <ArrowLeftOutlined />
-                Back To {service.category}
+            <motion.nav
+              variants={fadeUp}
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs text-white/55"
+            >
+              <Link to="/" className="transition hover:text-[#d6b384]">
+                Home
               </Link>
-
-              <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/8 px-5 py-2 backdrop-blur-xl">
-                <span className="h-2 w-2 rounded-full bg-[#d6b384]" />
-                <span className="text-[11px] uppercase tracking-[0.34em] text-[rgb(246_243_239)]">
-                  {categoryVisual.badge}
-                </span>
-              </div>
-
-              <h1 className="mt-8 text-5xl font-light leading-[0.92] tracking-[-0.06em] text-white md:text-7xl xl:text-[6rem]">
-                {service.name} in Gurugram
-              </h1>
-
-              <p className="mt-7 max-w-3xl text-lg leading-8 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] md:text-[1.12rem]">
-                {service.description}
-              </p>
-
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={handleBookAppointment}
-                  className="inline-flex items-center justify-center rounded-full bg-[#d6b384] px-8 py-4 text-sm font-medium tracking-[0.18em] text-[#0b1727] transition hover:bg-[#c9a26f]"
-                >
-                  BOOK CONSULTATION
-                </button>
-                <Link
-                  to={service.categoryPath}
-                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 py-4 text-sm font-medium tracking-[0.18em] text-white transition hover:border-[#d6b384] hover:text-[#d6b384]"
-                >
-                  EXPLORE CATEGORY
-                </Link>
-              </div>
-
-              <div className="mt-10 flex flex-wrap gap-3">
-                {categoryVisual.highlights.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-white/15 bg-white/10 px-4 py-3 text-[11px] uppercase tracking-[0.26em] text-white/90 backdrop-blur-lg"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-            </div>
+              <span>/</span>
+              <Link to={service.categoryPath} className="transition hover:text-[#d6b384]">
+                {service.category}
+              </Link>
+              <span>/</span>
+              <span className="text-[#d6b384]">{service.name}</span>
+            </motion.nav>
 
             <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08 }}
-              className="relative"
+              variants={fadeUp}
+              className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/5 px-4 py-2"
             >
-              <div className="overflow-hidden rounded-[34px] border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.12),rgba(255,255,255,0.05))] p-4 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
-                <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[rgba(9,19,33,0.9)]">
-                  <div className="absolute inset-0">
-                    <img
-                      src={categoryVisual.image}
-                      alt={service.name}
-                      className="h-full w-full object-cover opacity-30"
-                    />
-                    <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(8,17,30,0.4),rgba(8,17,30,0.86))]" />
-                  </div>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#d6b384]" />
+              <span className="text-[11px] uppercase tracking-[0.3em] text-white/85">
+                {categoryVisual.badge}
+              </span>
+            </motion.div>
 
-                  <div className="relative p-6 md:p-8">
-                    <p className="text-[10px] uppercase tracking-[0.34em] text-[rgb(246_243_239)]">
-                      Signature Service Snapshot
-                    </p>
-                    <h2 className="mt-4 text-2xl font-light text-white md:text-[2rem]">
-                      Personalized planning, refined execution, visible confidence.
-                    </h2>
+            <motion.h1
+              variants={fadeUp}
+              className="mt-6 text-4xl font-light leading-[1.06] tracking-[-0.03em] md:text-5xl lg:text-6xl"
+            >
+              {service.name} <span className="text-[#d6b384]">in Gurugram</span>
+            </motion.h1>
 
-                    <div className="mt-8 rounded-[24px] border border-white/10 bg-white/6 px-5 py-5">
-                      <p className="text-[10px] uppercase tracking-[0.3em] text-white/75">
-                        Treatment Category
-                      </p>
-                      <p className="mt-2 text-lg font-medium text-white">
-                        {service.category}
-                      </p>
-                      <p className="mt-3 text-sm leading-7 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]">
-                        {snapshotSummary}
-                      </p>
-                    </div>
-                  </div>
+            <motion.p
+              variants={fadeUp}
+              className="mt-6 max-w-2xl text-base leading-7 text-white/75 md:text-lg md:leading-8"
+            >
+              {service.description}
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={handleBookAppointment}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#efae4c] px-7 py-3.5 text-sm font-semibold text-[#10233f] shadow-[0_14px_30px_rgba(239,174,76,0.25)] transition hover:bg-[#f3bd69]"
+              >
+                Book Consultation <ArrowRightOutlined />
+              </button>
+              <Link
+                to={service.categoryPath}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-medium text-white transition hover:border-[#d6b384] hover:text-[#d6b384]"
+              >
+                <ArrowLeftOutlined /> Explore {service.category}
+              </Link>
+            </motion.div>
+
+            <motion.dl
+              variants={fadeUp}
+              className="mt-12 grid max-w-2xl gap-6 border-t border-white/10 pt-8 sm:grid-cols-3"
+            >
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-white/45">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-2 flex items-start gap-2 text-sm leading-6 text-white">
+                    <span className="mt-0.5 text-[#d6b384]">{fact.icon}</span>
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+            className="relative mx-auto w-full max-w-md lg:max-w-none"
+          >
+            <div className="absolute -inset-3 rounded-[36px] border border-[#d6b384]/25" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] shadow-[0_40px_80px_rgba(0,0,0,0.35)]">
+              <img
+                src={categoryVisual.image}
+                alt={`${service.name} at Elaria Esthetique, Gurugram`}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#10233f] via-[#10233f]/30 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-[#10233f]/70 p-5 text-white backdrop-blur-md">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-[#d6b384]">
+                  Signature Service Snapshot
+                </p>
+                <p className="mt-2 text-lg font-light leading-snug">
+                  Personalized planning, refined execution, visible confidence.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {categoryVisual.highlights.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/85"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="px-6 py-20 lg:px-8 lg:py-24">
-        <div className="mx-auto max-w-[1800px]">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_380px] xl:gap-10">
+      {/* Category snapshot + overview */}
+      <section className="px-6 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={fadeUp}
+            className="grid gap-8 rounded-[30px] border border-[#ece3d6] bg-white p-8 md:grid-cols-[0.35fr_0.65fr] md:p-10"
+          >
+            <div>
+              <Eyebrow>Treatment Category</Eyebrow>
+              <p className="mt-3 text-2xl font-light text-[#10233f]">{service.category}</p>
+            </div>
+            <p className="text-[15px] leading-8 text-slate-600">{snapshotSummary}</p>
+          </motion.div>
+
+          {overviewCards.length > 0 && (
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: true, amount: 0.1 }}
               variants={staggerContainer}
-              className="space-y-8"
+              className="mt-6 grid gap-5 lg:grid-cols-3"
             >
-              {overviewCards.length > 0 && (
-                <div className="grid gap-6 xl:grid-cols-3">
-                  {overviewCards.map((item) => (
-                    <motion.div
-                      key={item.title}
-                      variants={fadeUp}
-                      className="rounded-[34px] border border-[#e7dccd] bg-white p-7 shadow-[0_20px_55px_rgba(17,24,39,0.06)]"
-                    >
-                      <p className="text-[11px] uppercase tracking-[0.34em] text-[#9a7b52]">
-                        {item.eyebrow}
-                      </p>
-                      <h2 className="mt-4 text-2xl font-medium tracking-[-0.03em] text-slate-900">
-                        {item.title}
-                      </h2>
-                      <p className="mt-4 text-sm leading-8 text-slate-700">
-                        {item.content}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-
-              {service.benefits?.length > 0 && (
-                <motion.div
+              {overviewCards.map((item, index) => (
+                <motion.article
+                  key={item.title}
                   variants={fadeUp}
-                  className="rounded-[38px] border border-[#e7dccd] bg-[linear-gradient(180deg,rgba(255,255,255,0.95),rgba(250,245,239,0.98))] p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)]"
+                  className="rounded-[26px] border border-[#ece3d6] bg-white p-7 shadow-[0_10px_30px_rgba(16,35,63,0.04)]"
                 >
-                  <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
-                        Benefits
-                      </p>
-                      <h2 className="mt-4 text-3xl font-light tracking-[-0.04em] text-slate-900 md:text-4xl">
-                        Key benefits designed around visible, refined results.
-                      </h2>
-                    </div>
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#10233f] text-[#d6b384]">
-                      <TrophyOutlined className="text-xl" />
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <Eyebrow>{item.eyebrow}</Eyebrow>
+                    <span className="text-sm font-medium tracking-[0.2em] text-[#d6b384]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    {service.benefits.map((benefit) => (
-                      <div
-                        key={benefit}
-                        className="flex items-start gap-3 rounded-[22px] border border-[#ede2d5] bg-white/90 px-4 py-4"
-                      >
-                        <CheckCircleOutlined className="mt-1 text-[#d6b384]" />
-                        <span className="text-sm leading-7 text-slate-800">{benefit}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-
-              {whyChooseCards.length > 0 && (
-                <motion.div
-                  variants={fadeUp}
-                  className="rounded-[38px] border border-[#e7dccd] bg-white p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)]"
-                >
-                  <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
-                        Why Choose This Treatment
-                      </p>
-                      <h2 className="mt-4 text-3xl font-light tracking-[-0.04em] text-slate-900 md:text-4xl">
-                        A more thoughtful approach to visible, lasting improvement.
-                      </h2>
-                    </div>
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#10233f] text-[#d6b384]">
-                      <TrophyOutlined className="text-xl" />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-5 md:grid-cols-3">
-                    {whyChooseCards.map((item) => (
-                      <div
-                        key={item.title}
-                        className="rounded-[26px] border border-[#eadfd1] bg-[#fcfaf7] px-5 py-5"
-                      >
-                        <p className="text-[10px] uppercase tracking-[0.3em] text-[#9a7b52]">
-                          {item.eyebrow}
-                        </p>
-                        <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] text-slate-900">
-                          {item.title}
-                        </h3>
-                        <p className="mt-3 text-sm leading-7 text-slate-700">
-                          {item.content}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-
-              {(classifiedCare.before.length > 0 || classifiedCare.after.length > 0) && (
-                <motion.div
-                  variants={fadeUp}
-                  className="rounded-[38px] border border-[#d7dfe8] bg-[#10233f] p-8 shadow-[0_28px_80px_rgba(15,23,42,0.12)]"
-                >
-                  <div className="mb-8">
-                    <p className="text-[11px] uppercase tracking-[0.35em] text-[#d6b384]">
-                      Before / After Care
-                    </p>
-                    <h2 className="mt-4 text-3xl font-light tracking-[-0.04em] text-white md:text-4xl">
-                      Guidance for a smoother treatment experience.
-                    </h2>
-                  </div>
-
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div className="rounded-[28px] border border-white/10 bg-white/6 px-5 py-5">
-                      <p className="text-[10px] uppercase tracking-[0.3em] text-[#d6b384]">
-                        Before Your Appointment
-                      </p>
-                      <ul className="mt-5 space-y-4">
-                        {classifiedCare.before.map((item) => (
-                          <li key={item} className="flex items-start gap-3">
-                            <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-[#d6b384]" />
-                            <span className="text-sm leading-7 text-white">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="rounded-[28px] border border-white/10 bg-white/6 px-5 py-5">
-                      <p className="text-[10px] uppercase tracking-[0.3em] text-[#d6b384]">
-                        After Your Appointment
-                      </p>
-                      <ul className="mt-5 space-y-4">
-                        {classifiedCare.after.map((item) => (
-                          <li key={item} className="flex items-start gap-3">
-                            <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-[#d6b384]" />
-                            <span className="text-sm leading-7 text-white">{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              <div className="grid gap-6 md:grid-cols-2">
-                {service.results && (
-                  <motion.div
-                    variants={fadeUp}
-                    className="rounded-[34px] border border-[#e7dccd] bg-white p-8 text-center shadow-[0_20px_55px_rgba(17,24,39,0.06)]"
-                  >
-                    <TrophyOutlined className="text-3xl text-[#d6b384]" />
-                    <h3 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-slate-900">
-                      Expected Results
-                    </h3>
-                    <p className="mt-4 text-sm leading-8 text-slate-700">
-                      {service.results}
-                    </p>
-                  </motion.div>
-                )}
-
-                {service.maintenance && (
-                  <motion.div
-                    variants={fadeUp}
-                    className="rounded-[34px] border border-[#e7dccd] bg-white p-8 text-center shadow-[0_20px_55px_rgba(17,24,39,0.06)]"
-                  >
-                    <UserOutlined className="text-3xl text-[#d6b384]" />
-                    <h3 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-slate-900">
-                      Maintenance
-                    </h3>
-                    <p className="mt-4 text-sm leading-8 text-slate-700">
-                      {service.maintenance}
-                    </p>
-                  </motion.div>
-                )}
-              </div>
+                  <h2 className="mt-5 text-2xl font-light tracking-[-0.02em] text-[#10233f]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">{item.content}</p>
+                </motion.article>
+              ))}
             </motion.div>
+          )}
+        </div>
+      </section>
 
-            <motion.aside
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55 }}
-              className="space-y-6 lg:sticky lg:top-28 lg:self-start"
+      {/* Benefits */}
+      {service.benefits?.length > 0 && (
+        <section className="px-6 pb-20 lg:pb-24">
+          <div className="mx-auto grid max-w-7xl gap-10 rounded-[34px] bg-white p-8 shadow-[0_20px_60px_rgba(16,35,63,0.06)] md:p-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={fadeUp}
+              className="lg:sticky lg:top-32 lg:self-start"
             >
-              {service.precautions?.length > 0 && (
-                <div className="rounded-[34px] border border-[#d7dfe8] bg-[#10233f] p-7 shadow-[0_24px_70px_rgba(15,23,42,0.12)]">
-                  <div className="flex items-center gap-3">
-                    <SafetyOutlined className="text-[#d6b384]" />
-                    <p className="text-[11px] uppercase tracking-[0.35em] text-[#d6b384]">
-                      Important Precautions
-                    </p>
-                  </div>
-
-                  <ul className="mt-6 space-y-4">
-                    {service.precautions.map((precaution) => (
-                      <li key={precaution} className="flex items-start gap-3">
-                        <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-[#d6b384]" />
-                        <span className="text-sm leading-7 text-white">{precaution}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="rounded-[34px] border border-[#e7dccd] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,244,239,0.98))] p-7 shadow-[0_20px_55px_rgba(17,24,39,0.06)]">
-                <p className="text-[11px] uppercase tracking-[0.35em] text-[#9a7b52]">
-                  Need Guidance?
-                </p>
-                <h3 className="mt-4 text-2xl font-medium tracking-[-0.03em] text-slate-900">
-                  Let our team help you choose the right care plan.
-                </h3>
-                <p className="mt-4 text-sm leading-7 text-slate-700">
-                  If you are unsure whether this service matches your concern, book
-                  a consultation and we will guide you to the most suitable option.
-                </p>
-
-                <div className="mt-6 flex flex-col gap-3">
-                  <button
-                    type="button"
-                    onClick={handleBookAppointment}
-                    className="inline-flex items-center justify-center rounded-full bg-[#10233f] px-6 py-4 text-sm font-medium tracking-[0.18em] text-white transition hover:bg-[#0c1b2f]"
-                  >
-                    BOOK CONSULTATION
-                  </button>
-                  <a
-                    href="tel:+919266511393"
-                    className="inline-flex items-center justify-center gap-3 rounded-full border border-[#d9cbb9] px-6 py-4 text-sm font-medium tracking-[0.18em] text-slate-800 transition hover:border-[#10233f] hover:text-[#10233f]"
-                  >
-                    <PhoneOutlined />
-                    CALL ELARIA
-                  </a>
-                </div>
-              </div>
-            </motion.aside>
+              <Eyebrow>Benefits</Eyebrow>
+              <SectionTitle>Key benefits designed around visible, refined results.</SectionTitle>
+            </motion.div>
+            <motion.ul
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={staggerContainer}
+              className="grid gap-3 sm:grid-cols-2"
+            >
+              {service.benefits.map((benefit) => (
+                <motion.li
+                  key={benefit}
+                  variants={fadeUp}
+                  className="flex items-start gap-4 rounded-2xl border border-[#f0e8dc] bg-[#fbf8f4] p-5"
+                >
+                  <span className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#10233f] text-xs text-[#d6b384]">
+                    <CheckOutlined />
+                  </span>
+                  <span className="text-sm leading-6 text-[#10233f]">{benefit}</span>
+                </motion.li>
+              ))}
+            </motion.ul>
           </div>
+        </section>
+      )}
+
+      {/* Process */}
+      {service.process?.length > 0 && (
+        <section className="px-6 pb-20 lg:pb-24">
+          <div className="mx-auto max-w-7xl">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={fadeUp}
+              className="text-center"
+            >
+              <Eyebrow>Treatment Process</Eyebrow>
+              <SectionTitle className="mx-auto max-w-2xl">
+                Your {service.name} journey, step by step
+              </SectionTitle>
+            </motion.div>
+            <motion.ol
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={staggerContainer}
+              className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {service.process.map((step, index) => (
+                <motion.li
+                  key={step}
+                  variants={fadeUp}
+                  className="rounded-[24px] border border-[#ece3d6] bg-white p-6"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10233f] text-sm font-medium text-[#d6b384]">
+                    {index + 1}
+                  </span>
+                  <p className="mt-4 text-sm leading-6 text-[#10233f]">{step}</p>
+                </motion.li>
+              ))}
+            </motion.ol>
+          </div>
+        </section>
+      )}
+
+      {/* Why choose */}
+      {whyChooseCards.length > 0 && (
+        <section className="px-6 pb-20 lg:pb-24">
+          <div className="mx-auto max-w-7xl">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={fadeUp}
+            >
+              <Eyebrow>Why Choose This Treatment</Eyebrow>
+              <SectionTitle className="max-w-3xl">
+                A more thoughtful approach to visible, lasting improvement.
+              </SectionTitle>
+            </motion.div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={staggerContainer}
+              className="mt-10 grid gap-5 lg:grid-cols-3"
+            >
+              {whyChooseCards.map((item) => (
+                <motion.article
+                  key={item.title}
+                  variants={fadeUp}
+                  className="relative overflow-hidden rounded-[26px] border border-[#ece3d6] bg-white p-7"
+                >
+                  <span className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-[#d6b384] to-transparent" />
+                  <Eyebrow>{item.eyebrow}</Eyebrow>
+                  <h3 className="mt-4 text-xl font-medium text-[#10233f]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{item.content}</p>
+                </motion.article>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* Before / after care */}
+      {(classifiedCare.before.length > 0 || classifiedCare.after.length > 0) && (
+        <section className="px-6 pb-20 lg:pb-24">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={fadeUp}
+            className="relative mx-auto max-w-7xl overflow-hidden rounded-[34px] bg-[#10233f] p-8 md:p-12"
+          >
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#d6b384]/15 blur-3xl" />
+            <div className="relative">
+              <Eyebrow light>Before / After Care</Eyebrow>
+              <SectionTitle light>Guidance for a smoother treatment experience.</SectionTitle>
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                {[
+                  { title: "Before Your Appointment", items: classifiedCare.before },
+                  { title: "After Your Appointment", items: classifiedCare.after },
+                ].map((group) => (
+                  <div
+                    key={group.title}
+                    className="rounded-[24px] border border-white/10 bg-white/[0.04] p-6"
+                  >
+                    <p className="text-[11px] uppercase tracking-[0.3em] text-[#d6b384]">
+                      {group.title}
+                    </p>
+                    <ul className="mt-5 space-y-4">
+                      {group.items.map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#d6b384]" />
+                          <span className="text-sm leading-7 text-white/85">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </section>
+      )}
+
+      {/* Results + maintenance */}
+      {(service.results || service.maintenance) && (
+        <section className="px-6 pb-20 lg:pb-24">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={staggerContainer}
+            className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2"
+          >
+            {[
+              { title: "Expected Results", text: service.results },
+              { title: "Maintenance", text: service.maintenance },
+            ]
+              .filter((item) => item.text)
+              .map((item) => (
+                <motion.article
+                  key={item.title}
+                  variants={fadeUp}
+                  className="rounded-[26px] border border-[#ece3d6] bg-white p-8"
+                >
+                  <Eyebrow>{item.title}</Eyebrow>
+                  <p className="mt-4 text-[15px] leading-8 text-slate-600">{item.text}</p>
+                </motion.article>
+              ))}
+          </motion.div>
+        </section>
+      )}
+
+      {/* Precautions + guidance */}
+      <section className="px-6 pb-24">
+        <div className="mx-auto grid max-w-7xl items-start gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+          {service.precautions?.length > 0 && (
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              variants={fadeUp}
+              className="rounded-[30px] border border-[#ece3d6] bg-white p-8 md:p-10"
+            >
+              <div className="flex items-center gap-3">
+                <SafetyOutlined className="text-[#9a7b52]" />
+                <Eyebrow>Important Precautions</Eyebrow>
+              </div>
+              <ul className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2">
+                {service.precautions.map((precaution) => (
+                  <li key={precaution} className="flex items-start gap-3">
+                    <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#d6b384]" />
+                    <span className="text-sm leading-7 text-slate-600">{precaution}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={fadeUp}
+            className="relative overflow-hidden rounded-[30px] bg-[#10233f] p-8 text-white md:p-10"
+          >
+            <div className="absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-[#d6b384]/15 blur-3xl" />
+            <div className="relative">
+              <Eyebrow light>Need Guidance?</Eyebrow>
+              <h3 className="mt-4 text-2xl font-light leading-snug">
+                Let our team help you choose the right care plan.
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-white/70">
+                If you are unsure whether this service matches your concern, book
+                a consultation and we will guide you to the most suitable option.
+              </p>
+              <div className="mt-8 flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={handleBookAppointment}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#efae4c] px-6 py-3.5 text-sm font-semibold text-[#10233f] transition hover:bg-[#f3bd69]"
+                >
+                  Book Consultation <ArrowRightOutlined />
+                </button>
+                <a
+                  href="tel:+919266511393"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white transition hover:border-[#d6b384] hover:text-[#d6b384]"
+                >
+                  <PhoneOutlined /> Call Elaria
+                </a>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
     </div>

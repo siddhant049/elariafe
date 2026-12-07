@@ -54,22 +54,22 @@ const Footer = () => {
               <h4 className="text-lg font-semibold text-white mb-6">Services</h4>
               <ul className="space-y-3">
                 <li>
-                  <Link to="/treatment/skin" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
+                  <Link to="/treatment/skin-treatments-in-gurugram" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
                     Skin Treatments
                   </Link>
                 </li>
                 <li>
-                  <Link to="/treatment/hair" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
+                  <Link to="/treatment/hair-treatments-in-gurugram" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
                     Hair Restoration
                   </Link>
                 </li>
                 <li>
-                  <Link to="/treatment/body-contouring" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
+                  <Link to="/treatment/body-contouring-in-gurugram" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
                     Body Contouring
                   </Link>
                 </li>
                 <li>
-                  <Link to="/treatment/laser" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
+                  <Link to="/treatment/laser-treatments-in-gurugram" className="text-secondary-400 hover:text-accent-gold transition-colors text-sm">
                     Laser Treatments
                   </Link>
                 </li>

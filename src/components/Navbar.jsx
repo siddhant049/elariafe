@@ -12,19 +12,19 @@ import { Link, useNavigate } from "react-router-dom";
 import elariaLogo from "../assets/images/Elaria Logo.png";
 
 const categoryLinks = [
-  { key: "hair", label: "Hair Treatments", path: "/treatment/hair" },
-  { key: "skin", label: "Skin Treatments", path: "/treatment/skin" },
-  { key: "acne-scars", label: "Acne & Scars", path: "/treatment/acne-scars" },
-  { key: "under-eye", label: "Under Eye Services", path: "/treatment/under-eye" },
-  { key: "pigmentation", label: "Pigmentation", path: "/treatment/pigmentation" },
-  { key: "medifacial", label: "MediFacials", path: "/treatment/medifacial" },
-  { key: "anti-aging", label: "Anti-Aging", path: "/treatment/anti-aging" },
-  { key: "mole-surgery", label: "Mole Removal", path: "/treatment/mole-surgery"}, 
-  { key: "stretch-marks-removal", label: "Stretch Marks Removal", path: "/treatment/stretch-marks-removal"},
-  { key: "skin-infection-treatment", label: "Skin Infection Treatment", path: "/treatment/skin-infection-treatment"},
-  { key: "laser", label: "Laser Treatments", path: "/treatment/laser" },
-  { key: "body-contouring", label: "Body Contouring", path: "/treatment/body-contouring" },
-  { key: "ayurveda", label: "Ayurveda", path: "/treatment/ayurveda" },
+  { key: "hair", label: "Hair Treatments", path: "/treatment/hair-treatments-in-gurugram" },
+  { key: "skin", label: "Skin Treatments", path: "/treatment/skin-treatments-in-gurugram" },
+  { key: "acne-scars", label: "Acne & Scars", path: "/treatment/acne-scars-treatment-in-gurugram" },
+  { key: "under-eye", label: "Under Eye Services", path: "/treatment/under-eye-treatment-in-gurugram" },
+  { key: "pigmentation", label: "Pigmentation", path: "/treatment/pigmentation-treatment-in-gurugram" },
+  { key: "medifacial", label: "MediFacials", path: "/treatment/medifacial-in-gurugram" },
+  { key: "anti-aging", label: "Anti-Aging", path: "/treatment/anti-aging-treatment-in-gurugram" },
+  { key: "mole-surgery", label: "Mole Removal", path: "/treatment/mole-surgery-in-gurugram"}, 
+  { key: "stretch-marks-removal", label: "Stretch Marks Removal", path: "/treatment/stretch-marks-removal-in-gurugram"},
+  { key: "skin-infection-treatment", label: "Skin Infection Treatment", path: "/treatment/skin-infection-treatment-in-gurugram"},
+  { key: "laser", label: "Laser Treatments", path: "/treatment/laser-treatments-in-gurugram" },
+  { key: "body-contouring", label: "Body Contouring", path: "/treatment/body-contouring-in-gurugram" },
+  { key: "ayurveda", label: "Ayurveda", path: "/treatment/ayurveda-treatments-in-gurugram" },
 ];
 
 const mainCategoryLinks = categoryLinks.filter((category) =>
@@ -35,35 +35,35 @@ const hairCategoryLinks = [
   {
     key: "hair-thinning-hair-fall",
     label: "Hair thinning / hair fall",
-    path: "/treatment/hair-thinning-hair-fall",
+    path: "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
   },
   {
     key: "dandruff",
     label: "Dandruff",
-    path: "/treatment/dandruff",
+    path: "/treatment/dandruff-treatment-in-gurugram",
   },
 ];
 
 const hairNestedServiceLinks = {
   "hair-thinning-hair-fall": [
-    { label: "PRP Hair Treatment", path: "/service/prp-hair-treatment" },
-    { label: "GFC Therapy", path: "/service/gfc-therapy" },
-    { label: "QR678 Treatment", path: "/service/qr678-treatment" },
-    { label: "Exosome Hair Treatment", path: "/service/exosome-hair-treatment" },
+    { label: "PRP Hair Treatment", path: "/service/prp-hair-treatment-in-gurugram" },
+    { label: "GFC Therapy", path: "/service/gfc-therapy-in-gurugram" },
+    { label: "QR678 Treatment", path: "/service/qr678-treatment-in-gurugram" },
+    { label: "Exosome Hair Treatment", path: "/service/exosome-hair-treatment-in-gurugram" },
   ],
-  dandruff: [{ label: "Scalp Peel Treatment", path: "/service/scalp-peel-treatment" }],
+  dandruff: [{ label: "Scalp Peel Treatment", path: "/service/scalp-peel-treatment-in-gurugram" }],
 };
 
 const laserCategoryLinks = [
   {
     key: "laser-hair",
     label: "Hair",
-    path: "/treatment/laser",
+    path: "/treatment/laser-treatments-in-gurugram",
   },
   {
     key: "laser-skin",
     label: "Skin",
-    path: "/treatment/laser",
+    path: "/treatment/laser-treatments-in-gurugram",
   },
 ];
 
@@ -71,16 +71,16 @@ const laserNestedServiceLinks = {
   "laser-hair": [
     {
       label: "Laser Hair Reduction for Males",
-      path: "/service/laser-hair-reduction-males",
+      path: "/service/laser-hair-reduction-males-in-gurugram",
     },
     {
       label: "Laser Hair Reduction for Females",
-      path: "/service/laser-hair-reduction-females",
+      path: "/service/laser-hair-reduction-females-in-gurugram",
     },
   ],
   "laser-skin": [
-    { label: "Birthmark Removal", path: "/service/birthmark-removal" },
-    { label: "Tattoo Removal", path: "/service/tattoo-removal" },
+    { label: "Birthmark Removal", path: "/service/birthmark-removal-in-gurugram" },
+    { label: "Tattoo Removal", path: "/service/tattoo-removal-in-gurugram" },
   ],
 };
 
@@ -88,39 +88,39 @@ const bodyContouringCategoryLinks = [
   {
     key: "weight-loss-program",
     label: "Weight Loss Program",
-    path: "/treatment/weight-loss-program",
+    path: "/treatment/weight-loss-program-in-gurugram",
   },
   {
     key: "body-shaping-and-targeted-weight-loss-program",
     label: "Body Shaping and Targeted Weight Loss Program",
-    path: "/treatment/body-shaping-and-targeted-weight-loss-program",
+    path: "/treatment/body-shaping-and-targeted-weight-loss-program-in-gurugram",
   },
   {
     key: "face-upliftment",
     label: "Face Upliftment",
-    path: "/treatment/face-upliftment",
+    path: "/treatment/face-upliftment-in-gurugram",
   },
 ];
 
 const bodyContouringNestedServiceLinks = {
   "weight-loss-program": [
-    { label: "FDS", path: "/service/fds-treatment" },
-    { label: "NMS", path: "/service/nms-treatment" },
-    { label: "Lipo Laser", path: "/service/lipo-laser-treatment" },
-    { label: "Tummy Tuck", path: "/service/tummy-tuck-treatment" },
+    { label: "FDS", path: "/service/fds-treatment-in-gurugram" },
+    { label: "NMS", path: "/service/nms-treatment-in-gurugram" },
+    { label: "Lipo Laser", path: "/service/lipo-laser-treatment-in-gurugram" },
+    { label: "Tummy Tuck", path: "/service/tummy-tuck-treatment-in-gurugram" },
   ],
   "body-shaping-and-targeted-weight-loss-program": [
-    { label: "Muscle Sculpt", path: "/service/muscle-sculpt-treatment" },
-    { label: "Cryo Sculpt", path: "/service/cryo-sculpt-treatment" },
+    { label: "Muscle Sculpt", path: "/service/muscle-sculpt-treatment-in-gurugram" },
+    { label: "Cryo Sculpt", path: "/service/cryo-sculpt-treatment-in-gurugram" },
   ],
-  "face-upliftment": [{ label: "HIFU", path: "/service/hifu-treatment" }],
+  "face-upliftment": [{ label: "HIFU", path: "/service/hifu-treatment-in-gurugram" }],
 };
 
 const ayurvedaServices = [
-  { label: "Potli Massage", path: "/service/potli-massage" },
-  { label: "Shirodhara", path: "/service/shirodhara-treatment" },
-  { label: "Full Body Massage", path: "/service/full-body-massage" },
-  { label: "Udwarthanam", path: "/service/udwarthanam-treatment" },
+  { label: "Potli Massage", path: "/service/potli-massage-in-gurugram" },
+  { label: "Shirodhara", path: "/service/shirodhara-treatment-in-gurugram" },
+  { label: "Full Body Massage", path: "/service/full-body-massage-in-gurugram" },
+  { label: "Udwarthanam", path: "/service/udwarthanam-treatment-in-gurugram" },
 ];
 
 const skinCategoryLinks = categoryLinks.filter((category) =>
@@ -130,80 +130,80 @@ const skinCategoryLinks = categoryLinks.filter((category) =>
 );
 
 const skinDirectServiceLinks = [
-  // { label: "Acne Scar Treatment", path: "/service/acne-scar-treatment" },
-  // { label: "Xanthelasma Removal", path: "/service/xanthelasma-removal" },
-  // { label: "Skin Infection Treatment", path: "/service/skin-infections-treatment" },
-  // { label: "Melasma Therapy", path: "/service/melasma-treatment" },
-  // { label: "Mole Surgery", path: "/service/mole-surgery" },
+  // { label: "Acne Scar Treatment", path: "/service/acne-scar-treatment-in-gurugram" },
+  // { label: "Xanthelasma Removal", path: "/service/xanthelasma-removal-in-gurugram" },
+  // { label: "Skin Infection Treatment", path: "/service/skin-infections-treatment-in-gurugram" },
+  // { label: "Melasma Therapy", path: "/service/melasma-treatment-in-gurugram" },
+  // { label: "Mole Surgery", path: "/service/mole-surgery-in-gurugram" },
   // { label: "Stretch Marks Removal", path: "/service/stretch-marks-removal" },
-  // { label: "Skin Tag Removal", path: "/service/skin-tag-removal" },
-  // { label: "Laser Mole Treatment", path: "/service/laser-mole-treatment" },
-  // { label: "Wart Cautery", path: "/service/wart-cautery" },
-  // { label: "Dermapen Treatment", path: "/service/dermapen-skin-treatment" },
-  // { label: "Stretch Mark Reduction", path: "/service/stretch-marks-treatment" },
+  // { label: "Skin Tag Removal", path: "/service/skin-tag-removal-in-gurugram" },
+  // { label: "Laser Mole Treatment", path: "/service/laser-mole-treatment-in-gurugram" },
+  // { label: "Wart Cautery", path: "/service/wart-cautery-in-gurugram" },
+  // { label: "Dermapen Treatment", path: "/service/dermapen-skin-treatment-in-gurugram" },
+  // { label: "Stretch Mark Reduction", path: "/service/stretch-marks-treatment-in-gurugram" },
 ];
 
 const skinNestedServiceLinks = {
   "acne-scars": [
-    { label: "Acne Peels", path: "/service/acne-peels" },
-    { label: "Advanced Acne Treatments", path: "/service/advanced-acne-treatments" },
-    { label: "Carbon Peels", path: "/service/carbon-peels" },
-    { label: "Chemical Peels for Acne", path: "/service/chemical-peels-acne" },
-    { label: "Derma Roller for Acne", path: "/service/derma-roller-acne" },
-    { label: "Fractional Laser for Acne", path: "/service/fractional-laser-acne" },
-    { label: "Radiofrequency Microneedling", path: "/service/radiofrequency-microneedling" },
-    { label: "Acne Cleanup Facial", path: "/service/acne-cleanup-facial" },
-    { label: "Laser for Freckles", path: "/service/laser-freckles-treatment" },
+    { label: "Acne Peels", path: "/service/acne-peels-in-gurugram" },
+    { label: "Advanced Acne Treatments", path: "/service/advanced-acne-treatments-in-gurugram" },
+    { label: "Carbon Peels", path: "/service/carbon-peels-in-gurugram" },
+    { label: "Chemical Peels for Acne", path: "/service/chemical-peels-acne-in-gurugram" },
+    { label: "Derma Roller for Acne", path: "/service/derma-roller-acne-in-gurugram" },
+    { label: "Fractional Laser for Acne", path: "/service/fractional-laser-acne-in-gurugram" },
+    { label: "Radiofrequency Microneedling", path: "/service/radiofrequency-microneedling-in-gurugram" },
+    { label: "Acne Cleanup Facial", path: "/service/acne-cleanup-facial-in-gurugram" },
+    { label: "Laser for Freckles", path: "/service/laser-freckles-treatment-in-gurugram" },
     {
       label: "Microneedling Radiofrequency for Stretch Marks",
-      path: "/service/microneedling-radiofrequency-stretch-marks",
+      path: "/service/microneedling-radiofrequency-stretch-marks-in-gurugram",
     },
   ],
   "under-eye": [
-    { label: "Dark Circles Removal", path: "/service/dark-circles-removal" },
-    { label: "Under Eye Rejuvenation", path: "/service/under-eye-rejuvenation" },
-    { label: "Under Eye Boosters", path: "/service/under-eye-boosters" },
+    { label: "Dark Circles Removal", path: "/service/dark-circles-removal-in-gurugram" },
+    { label: "Under Eye Rejuvenation", path: "/service/under-eye-rejuvenation-in-gurugram" },
+    { label: "Under Eye Boosters", path: "/service/under-eye-boosters-in-gurugram" },
   ],
   pigmentation: [
-    { label: "Freckle Treatment", path: "/service/freckle-treatment" },
-    { label: "Depigmentation Peels", path: "/service/depigmentation-peels" },
-    { label: "Cosmelan Depigmentation", path: "/service/cosmelan-depigmentation" },
-    { label: "Glow Brightening Peel", path: "/service/glow-brightening-peel" },
-    { label: "Dermapen for Pigmentation", path: "/service/dermapen-for-pigmentation" },
-    { label: "PRP Vampire Facial", path: "/service/prp-vampire-facial" },
-    { label: "HydraFacial Basic", path: "/service/hydrafacial-basic" },
-    { label: "HydraFacial Elite", path: "/service/hydrafacial-elite" },
-    { label: "Skin Boosters for Pigmentation", path: "/service/skin-boosters-pigmentation" },
+    { label: "Freckle Treatment", path: "/service/freckle-treatment-in-gurugram" },
+    { label: "Depigmentation Peels", path: "/service/depigmentation-peels-in-gurugram" },
+    { label: "Cosmelan Depigmentation", path: "/service/cosmelan-depigmentation-in-gurugram" },
+    { label: "Glow Brightening Peel", path: "/service/glow-brightening-peel-in-gurugram" },
+    { label: "Dermapen for Pigmentation", path: "/service/dermapen-for-pigmentation-in-gurugram" },
+    { label: "PRP Vampire Facial", path: "/service/prp-vampire-facial-in-gurugram" },
+    { label: "HydraFacial Basic", path: "/service/hydrafacial-basic-in-gurugram" },
+    { label: "HydraFacial Elite", path: "/service/hydrafacial-elite-in-gurugram" },
+    { label: "Skin Boosters for Pigmentation", path: "/service/skin-boosters-pigmentation-in-gurugram" },
   ],
   medifacial: [
-    { label: "Diamond Polishing", path: "/service/diamond-polishing" },
-    { label: "OxyFacials", path: "/service/oxy-facials" },
-    { label: "Oxyglow Treatment", path: "/service/oxyglow-treatment" },
-    { label: "InstaBright Rejuvenation", path: "/service/instabright-rejuvenation" },
-    { label: "Powerlift Medifacial", path: "/service/powerlift-medifacial" },
-    { label: "Power Glow Facial", path: "/service/power-glow-facial" },
-    { label: "IV Infusions for Glow", path: "/service/iv-infusions-glow" },
+    { label: "Diamond Polishing", path: "/service/diamond-polishing-in-gurugram" },
+    { label: "OxyFacials", path: "/service/oxy-facials-in-gurugram" },
+    { label: "Oxyglow Treatment", path: "/service/oxyglow-treatment-in-gurugram" },
+    { label: "InstaBright Rejuvenation", path: "/service/instabright-rejuvenation-in-gurugram" },
+    { label: "Powerlift Medifacial", path: "/service/powerlift-medifacial-in-gurugram" },
+    { label: "Power Glow Facial", path: "/service/power-glow-facial-in-gurugram" },
+    { label: "IV Infusions for Glow", path: "/service/iv-infusions-glow-in-gurugram" },
   ],
   "anti-aging": [
-    { label: "Wrinkles Treatment", path: "/service/wrinkles-treatment" },
-    { label: "Anti-aging Peels", path: "/service/anti-aging-peels" },
-    { label: "Collagen Boosters", path: "/service/collagen-boosters" },
-    { label: "Skin Tightening Treatment", path: "/service/skin-tightening-treatment" },
+    { label: "Wrinkles Treatment", path: "/service/wrinkles-treatment-in-gurugram" },
+    { label: "Anti-aging Peels", path: "/service/anti-aging-peels-in-gurugram" },
+    { label: "Collagen Boosters", path: "/service/collagen-boosters-in-gurugram" },
+    { label: "Skin Tightening Treatment", path: "/service/skin-tightening-treatment-in-gurugram" },
   ],
   "mole-surgery": [
-    {label: "Skin Tag Removal", path: "/service/skin-tag-removal"},
-    { label: "Wart Cautery", path: "/service/wart-cautery" },
-    { label: "Xanthelasma Removal", path: "/service/xanthelasma-removal" },
-    { label: "Laser Mole Treatment", path: "/service/laser-mole-treatment" },
+    {label: "Skin Tag Removal", path: "/service/skin-tag-removal-in-gurugram"},
+    { label: "Wart Cautery", path: "/service/wart-cautery-in-gurugram" },
+    { label: "Xanthelasma Removal", path: "/service/xanthelasma-removal-in-gurugram" },
+    { label: "Laser Mole Treatment", path: "/service/laser-mole-treatment-in-gurugram" },
   ],
   "stretch-marks-removal": [
     {
       label: "Microneedling Radiofrequency for Stretch Marks",
-      path: "/service/microneedling-radiofrequency-stretch-marks",
+      path: "/service/microneedling-radiofrequency-stretch-marks-in-gurugram",
     },
   ],
   "skin-infection-treatment": [
-    { label: "Skin Infections Treatment", path: "/service/skin-infections-treatment" },
+    { label: "Skin Infections Treatment", path: "/service/skin-infections-treatment-in-gurugram" },
   ],
 
 };
@@ -213,7 +213,7 @@ const treatmentDropdownConfigs = {
   ayurveda: {
     key: "ayurveda",
     navLabel: "Ayurveda",
-    path: "/treatment/ayurveda",
+    path: "/treatment/ayurveda-treatments-in-gurugram",
     widthClassName: "w-[320px]",
     treatments: ayurvedaServices,
   },
@@ -571,7 +571,7 @@ const Navbar = ({ onBookAppointment }) => {
             >
               <button
                 type="button"
-                onClick={() => navigate("/treatment/skin")}
+                onClick={() => navigate("/treatment/skin-treatments-in-gurugram")}
                 className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
               >
                 Skin
@@ -595,7 +595,7 @@ const Navbar = ({ onBookAppointment }) => {
             >
               <button
                 type="button"
-                onClick={() => navigate("/treatment/hair")}
+                onClick={() => navigate("/treatment/hair-treatments-in-gurugram")}
                 className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
               >
                 Hair
@@ -619,7 +619,7 @@ const Navbar = ({ onBookAppointment }) => {
             >
               <button
                 type="button"
-                onClick={() => navigate("/treatment/laser")}
+                onClick={() => navigate("/treatment/laser-treatments-in-gurugram")}
                 className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
               >
                 Laser
@@ -643,7 +643,7 @@ const Navbar = ({ onBookAppointment }) => {
             >
               <button
                 type="button"
-                onClick={() => navigate("/treatment/body-contouring")}
+                onClick={() => navigate("/treatment/body-contouring-in-gurugram")}
                 className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
               >
                 Body Contouring
@@ -667,7 +667,7 @@ const Navbar = ({ onBookAppointment }) => {
             >
               <button
                 type="button"
-                onClick={() => navigate("/treatment/ayurveda")}
+                onClick={() => navigate("/treatment/ayurveda-treatments-in-gurugram")}
                 className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
               >
                 Ayurveda
@@ -863,7 +863,7 @@ const Navbar = ({ onBookAppointment }) => {
               <div className="mb-4 rounded-3xl border border-[#eadfce] bg-[#fcfaf7] p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <Link
-                    to="/treatment/ayurveda"
+                    to="/treatment/ayurveda-treatments-in-gurugram"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-sm font-medium text-slate-800 transition-colors hover:text-[#9a7b52]"
                   >

@@ -11,6 +11,468 @@
         "source": "**",
         "destination": "/spa.html"
       }
+    ],
+    "redirects": [
+      {
+        "source": "/treatment/hair",
+        "destination": "/treatment/hair-treatments-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/hair-thinning-hair-fall",
+        "destination": "/treatment/hair-thinning-hair-fall-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/dandruff",
+        "destination": "/treatment/dandruff-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/skin",
+        "destination": "/treatment/skin-treatments-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/acne-scars",
+        "destination": "/treatment/acne-scars-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/under-eye",
+        "destination": "/treatment/under-eye-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/pigmentation",
+        "destination": "/treatment/pigmentation-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/medifacial",
+        "destination": "/treatment/medifacial-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/anti-aging",
+        "destination": "/treatment/anti-aging-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/mole-surgery",
+        "destination": "/treatment/mole-surgery-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/stretch-marks-removal",
+        "destination": "/treatment/stretch-marks-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/skin-infection-treatment",
+        "destination": "/treatment/skin-infection-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/laser",
+        "destination": "/treatment/laser-treatments-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/ayurveda",
+        "destination": "/treatment/ayurveda-treatments-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/body-contouring",
+        "destination": "/treatment/body-contouring-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/weight-loss-program",
+        "destination": "/treatment/weight-loss-program-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/body-shaping-and-targeted-weight-loss-program",
+        "destination": "/treatment/body-shaping-and-targeted-weight-loss-program-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/face-upliftment",
+        "destination": "/treatment/face-upliftment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/treatment/under-eyes",
+        "destination": "/treatment/under-eye-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/qr678-treatment",
+        "destination": "/service/qr678-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/prp-hair-treatment",
+        "destination": "/service/prp-hair-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/exosome-hair-treatment",
+        "destination": "/service/exosome-hair-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/hair-growth-boosters",
+        "destination": "/service/hair-growth-boosters-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/gfc-therapy",
+        "destination": "/service/gfc-therapy-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/specialized-hair-exams",
+        "destination": "/service/specialized-hair-exams-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/scalp-peel-treatment",
+        "destination": "/service/scalp-peel-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/acne-scar-treatment",
+        "destination": "/service/acne-scar-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/xanthelasma-removal",
+        "destination": "/service/xanthelasma-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/freckle-treatment",
+        "destination": "/service/freckle-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/depigmentation-peels",
+        "destination": "/service/depigmentation-peels-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/cosmelan-depigmentation",
+        "destination": "/service/cosmelan-depigmentation-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/glow-brightening-peel",
+        "destination": "/service/glow-brightening-peel-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/dermapen-for-pigmentation",
+        "destination": "/service/dermapen-for-pigmentation-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/prp-vampire-facial",
+        "destination": "/service/prp-vampire-facial-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/skin-infections-treatment",
+        "destination": "/service/skin-infections-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/melasma-treatment",
+        "destination": "/service/melasma-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/mole-surgery",
+        "destination": "/service/mole-surgery-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/skin-tag-removal",
+        "destination": "/service/skin-tag-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/laser-mole-treatment",
+        "destination": "/service/laser-mole-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/wart-cautery",
+        "destination": "/service/wart-cautery-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/dermapen-skin-treatment",
+        "destination": "/service/dermapen-skin-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/stretch-marks-treatment",
+        "destination": "/service/stretch-marks-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/acne-peels",
+        "destination": "/service/acne-peels-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/advanced-acne-treatments",
+        "destination": "/service/advanced-acne-treatments-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/carbon-peels",
+        "destination": "/service/carbon-peels-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/chemical-peels-acne",
+        "destination": "/service/chemical-peels-acne-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/derma-roller-acne",
+        "destination": "/service/derma-roller-acne-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/fractional-laser-acne",
+        "destination": "/service/fractional-laser-acne-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/radiofrequency-microneedling",
+        "destination": "/service/radiofrequency-microneedling-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/acne-cleanup-facial",
+        "destination": "/service/acne-cleanup-facial-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/laser-freckles-treatment",
+        "destination": "/service/laser-freckles-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/microneedling-radiofrequency-stretch-marks",
+        "destination": "/service/microneedling-radiofrequency-stretch-marks-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/dark-circles-removal",
+        "destination": "/service/dark-circles-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/under-eye-rejuvenation",
+        "destination": "/service/under-eye-rejuvenation-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/under-eye-boosters",
+        "destination": "/service/under-eye-boosters-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/hydrafacial-basic",
+        "destination": "/service/hydrafacial-basic-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/hydrafacial-elite",
+        "destination": "/service/hydrafacial-elite-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/skin-boosters-pigmentation",
+        "destination": "/service/skin-boosters-pigmentation-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/diamond-polishing",
+        "destination": "/service/diamond-polishing-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/oxy-facials",
+        "destination": "/service/oxy-facials-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/oxyglow-treatment",
+        "destination": "/service/oxyglow-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/instabright-rejuvenation",
+        "destination": "/service/instabright-rejuvenation-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/powerlift-medifacial",
+        "destination": "/service/powerlift-medifacial-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/power-glow-facial",
+        "destination": "/service/power-glow-facial-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/iv-infusions-glow",
+        "destination": "/service/iv-infusions-glow-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/wrinkles-treatment",
+        "destination": "/service/wrinkles-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/anti-aging-peels",
+        "destination": "/service/anti-aging-peels-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/collagen-boosters",
+        "destination": "/service/collagen-boosters-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/skin-tightening-treatment",
+        "destination": "/service/skin-tightening-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/laser-hair-removal",
+        "destination": "/service/laser-hair-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/laser-hair-reduction-females",
+        "destination": "/service/laser-hair-reduction-females-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/laser-hair-reduction-males",
+        "destination": "/service/laser-hair-reduction-males-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/birthmark-removal",
+        "destination": "/service/birthmark-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/tattoo-removal",
+        "destination": "/service/tattoo-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/laser-mole-removal",
+        "destination": "/service/laser-mole-removal-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/wart-removal-laser",
+        "destination": "/service/wart-removal-laser-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/potli-massage",
+        "destination": "/service/potli-massage-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/shirodhara-treatment",
+        "destination": "/service/shirodhara-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/full-body-massage",
+        "destination": "/service/full-body-massage-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/udwarthanam-treatment",
+        "destination": "/service/udwarthanam-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/fds-treatment",
+        "destination": "/service/fds-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/nms-treatment",
+        "destination": "/service/nms-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/lipo-laser-treatment",
+        "destination": "/service/lipo-laser-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/tummy-tuck-treatment",
+        "destination": "/service/tummy-tuck-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/muscle-sculpt-treatment",
+        "destination": "/service/muscle-sculpt-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/cryo-sculpt-treatment",
+        "destination": "/service/cryo-sculpt-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/hifu-treatment",
+        "destination": "/service/hifu-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/weight-loss-treatments",
+        "destination": "/service/weight-loss-treatments-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/cellulite-treatment",
+        "destination": "/service/cellulite-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/cryolipolysis-treatment",
+        "destination": "/service/cryolipolysis-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/body-shaping-treatment",
+        "destination": "/service/body-shaping-treatment-in-gurugram",
+        "type": 301
+      },
+      {
+        "source": "/service/fat-reduction-treatment",
+        "destination": "/service/fat-reduction-treatment-in-gurugram",
+        "type": 301
+      }
     ]
   }
 }

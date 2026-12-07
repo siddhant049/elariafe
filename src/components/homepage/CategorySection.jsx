@@ -20,7 +20,7 @@ const categories = [
     description:
       "Comprehensive skin care solutions addressing pigmentation, acne, aging, and overall skin health.",
     image: skin,
-    path: "/treatment/skin",
+    path: "/treatment/skin-treatments-in-gurugram",
     highlights: ["Pigmentation", "Texture", "Glow renewal"],
     subtitle: "Advanced solutions for healthier-looking skin",
   },
@@ -30,7 +30,7 @@ const categories = [
     description:
       "Advanced hair restoration treatments for healthy, voluminous hair growth and scalp wellness.",
     image: hair,
-    path: "/treatment/hair",
+    path: "/treatment/hair-treatments-in-gurugram",
     highlights: ["Hair fall", "Scalp wellness", "Regrowth support"],
     subtitle: "Targeted scalp and hair restoration care",
   },
@@ -42,7 +42,7 @@ const categories = [
   //   description:
   //     "Targeted treatments for active acne, acne scars, and blemishes for clear, smooth skin.",
   //   image: acne,
-  //   path: "/treatment/acne-scars",
+  //   path: "/treatment/acne-scars-treatment-in-gurugram",
   //   highlights: ["Acne control", "Scar revision", "Texture repair"],
   //   subtitle: "Smooth, clearer skin with expert-led correction",
   // },
@@ -52,7 +52,7 @@ const categories = [
   //   description:
   //     "Specialized treatments for dark circles, hollowness, and rejuvenation of delicate under-eye area.",
   //   image: under_eyes,
-  //   path: "/treatment/under-eye",
+  //   path: "/treatment/under-eye-treatment-in-gurugram",
   //   highlights: ["Dark circles", "Hollowness", "Eye rejuvenation"],
   //   subtitle: "Refresh and brighten the under-eye area",
   // },
@@ -62,7 +62,7 @@ const categories = [
   //   description:
   //     "Effective solutions for uneven skin tone, melasma, freckles, and pigmentation concerns.",
   //   image: pigmentation,
-  //   path: "/treatment/pigmentation",
+  //   path: "/treatment/pigmentation-treatment-in-gurugram",
   //   highlights: ["Melasma", "Freckles", "Even tone"],
   //   subtitle: "Clearer, brighter and more even skin tone",
   // },
@@ -72,7 +72,7 @@ const categories = [
   //   description:
   //     "Medical-grade facials combining advanced technology with expert care for radiant skin.",
   //   image: medifacial,
-  //   path: "/treatment/medifacial",
+  //   path: "/treatment/medifacial-in-gurugram",
   //   highlights: ["Hydration", "Instant glow", "Event-ready skin"],
   //   subtitle: "Luxury facials with visible glow and hydration",
   // },
@@ -82,7 +82,7 @@ const categories = [
   //   description:
   //     "Cutting-edge anti-aging treatments for wrinkles, fine lines, and skin rejuvenation.",
   //   image: anti_aging,
-  //   path: "/treatment/anti-aging",
+  //   path: "/treatment/anti-aging-treatment-in-gurugram",
   //   highlights: ["Fine lines", "Firmness", "Collagen boost"],
   //   subtitle: "Refined anti-aging care for graceful rejuvenation",
   // },
@@ -92,7 +92,7 @@ const categories = [
     description:
       "Precision laser treatments for hair removal, tattoo removal, and skin resurfacing.",
     image: laser,
-    path: "/treatment/laser",
+    path: "/treatment/laser-treatments-in-gurugram",
     highlights: ["Hair reduction", "Resurfacing", "Precision care"],
     subtitle: "Technology-led laser treatments with precision",
   },
@@ -102,7 +102,7 @@ const categories = [
     description:
       "Non-invasive body shaping and fat reduction treatments for your ideal silhouette.",
     image: slimming,
-    path: "/treatment/body-contouring",
+    path: "/treatment/body-contouring-in-gurugram",
     highlights: ["Body shaping", "Fat reduction", "Contour refinement"],
     subtitle: "Shape and refine with non-invasive contouring",
   },
@@ -112,7 +112,7 @@ const categories = [
     description:
       "Traditional wellness rituals focused on deep relaxation, body balance, and a calmer restorative care experience.",
     image: ayurveda,
-    path: "/treatment/ayurveda",
+    path: "/treatment/ayurveda-treatments-in-gurugram",
     highlights: ["Relaxation", "Wellness rituals", "Body balance"],
     subtitle: "Traditional therapies for restorative wellness",
   },

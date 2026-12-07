@@ -26,6 +26,27 @@ const ssr = await import(
 );
 const { render, getPageMeta, getPublicRoutes, clinicJsonLd, SITE_URL, SITE_NAME, OG_IMAGE } = ssr;
 
+// 0. Old URLs (/treatment/skin, /service/acne-peels) must keep working.
+//    Fail the build if vercel.json is missing a redirect for any of them.
+const vercelRedirects = new Map(
+  (JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8")).redirects || []).map(
+    (r) => [r.source, r.destination]
+  )
+);
+const expectedRedirects = [
+  ...ssr.legacyTreatmentRedirects(),
+  ...ssr.legacyServiceRedirects(Object.keys(ssr.SERVICE_DATA)),
+];
+const missingRedirects = expectedRedirects.filter(
+  ([from, to]) => vercelRedirects.get(from) !== to
+);
+if (missingRedirects.length) {
+  throw new Error(
+    "prerender: vercel.json is missing redirects for:\n" +
+      missingRedirects.map(([from, to]) => `  ${from} -> ${to}`).join("\n")
+  );
+}
+
 const template = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
 
 const escapeHtml = (value) =>

@@ -2,6 +2,10 @@
 // Used by the build-time prerender (scripts/prerender.mjs) and by pages at runtime.
 import { TREATMENT_DATA } from "./pages/treatments/TreatmentDetailPage";
 import { SERVICE_DATA } from "./pages/services/ServiceDetailPage";
+import { treatmentPath, resolveTreatmentParam } from "./treatmentRoutes";
+import { servicePath, resolveServiceParam } from "./serviceRoutes";
+
+const SERVICE_IDS = Object.keys(SERVICE_DATA);
 
 export const SITE_URL = "https://www.elariaesthetique.in";
 export const SITE_NAME = "Elaria Esthetique";
@@ -49,8 +53,9 @@ export const getPageMeta = (pathname) => {
   }
 
   const treatmentMatch = path.match(/^\/treatment\/([^/]+)$/);
-  if (treatmentMatch && TREATMENT_DATA[treatmentMatch[1]]) {
-    const t = TREATMENT_DATA[treatmentMatch[1]];
+  const treatmentId = treatmentMatch && resolveTreatmentParam(treatmentMatch[1]).id;
+  if (treatmentId && TREATMENT_DATA[treatmentId]) {
+    const t = TREATMENT_DATA[treatmentId];
     return {
       title: `${t.title} in Gurugram | ${SITE_NAME}`,
       description: clip(
@@ -61,8 +66,9 @@ export const getPageMeta = (pathname) => {
   }
 
   const serviceMatch = path.match(/^\/service\/([^/]+)$/);
-  if (serviceMatch && SERVICE_DATA[serviceMatch[1]]) {
-    const s = SERVICE_DATA[serviceMatch[1]];
+  const serviceId = serviceMatch && resolveServiceParam(serviceMatch[1], SERVICE_IDS).id;
+  if (serviceId && SERVICE_DATA[serviceId]) {
+    const s = SERVICE_DATA[serviceId];
     return {
       title: `${s.name} in Gurugram | ${SITE_NAME}`,
       description: clip(
@@ -86,8 +92,8 @@ export const getPageMeta = (pathname) => {
 /** All public routes that should be prerendered and listed in the sitemap. */
 export const getPublicRoutes = () => [
   "/",
-  ...Object.keys(TREATMENT_DATA).map((id) => `/treatment/${id}`),
-  ...Object.keys(SERVICE_DATA).map((id) => `/service/${id}`),
+  ...Object.keys(TREATMENT_DATA).map((id) => treatmentPath(id)),
+  ...SERVICE_IDS.map((id) => servicePath(id)),
   "/ai-assessment",
 ];
 

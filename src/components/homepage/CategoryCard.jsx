@@ -6,15 +6,15 @@ import { ArrowRightOutlined } from "@ant-design/icons";
 const CategoryCard = ({ title, description, image, delay }) => {
   const getCategoryPath = (categoryTitle) => {
     const categoryMap = {
-      HAIR: "/treatment/hair",
-      SKIN: "/treatment/skin",
-      "ACNE AND SCARS": "/treatment/acne-scars",
-      "UNDER EYES SERVICES": "/treatment/under-eye",
-      PIGMENTATION: "/treatment/pigmentation",
-      MEDIFACIAL: "/treatment/medifacial",
-      "ANTI AGING": "/treatment/anti-aging",
-      LASER: "/treatment/laser",
-      "BODY CONTOURING": "/treatment/body-contouring",
+      HAIR: "/treatment/hair-treatments-in-gurugram",
+      SKIN: "/treatment/skin-treatments-in-gurugram",
+      "ACNE AND SCARS": "/treatment/acne-scars-treatment-in-gurugram",
+      "UNDER EYES SERVICES": "/treatment/under-eye-treatment-in-gurugram",
+      PIGMENTATION: "/treatment/pigmentation-treatment-in-gurugram",
+      MEDIFACIAL: "/treatment/medifacial-in-gurugram",
+      "ANTI AGING": "/treatment/anti-aging-treatment-in-gurugram",
+      LASER: "/treatment/laser-treatments-in-gurugram",
+      "BODY CONTOURING": "/treatment/body-contouring-in-gurugram",
     };
     return categoryMap[categoryTitle] || "/";
   };

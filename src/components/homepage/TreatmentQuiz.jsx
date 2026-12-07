@@ -311,90 +311,90 @@ const TreatmentQuiz = ({ onBookAppointment }) => {
   const getQuizResultServiceLink = (treatmentName) => {
     const quizToServiceMap = {
       // Direct service mappings
-      HydraFacial: "/service/hydrafacial-basic",
-      Botox: "/treatment/anti-aging", // No specific Botox page, link to category
-      "PRP Therapy": "/service/prp-vampire-facial",
-      "Chemical Peels": "/service/chemical-peels-acne",
-      "Laser Resurfacing": "/service/fractional-laser-acne",
-      "Stem Cell Treatment": "/treatment/anti-aging", // Link to category
-      "Hair Transplant": "/treatment/hair", // Link to category
-      "Ayurvedic Treatments": "/treatment/medifacial", // Link to category
-      "Dermal Fillers": "/treatment/anti-aging", // Link to category
-      "CO2 Laser": "/service/fractional-laser-acne",
-      "Q-Switched Laser": "/service/laser-freckles-treatment",
-      "Thread Lift": "/treatment/anti-aging", // Link to category
-      CoolSculpting: "/service/cryolipolysis-treatment",
-      "Body Contouring": "/treatment/body-contouring",
+      HydraFacial: "/service/hydrafacial-basic-in-gurugram",
+      Botox: "/treatment/anti-aging-treatment-in-gurugram", // No specific Botox page, link to category
+      "PRP Therapy": "/service/prp-vampire-facial-in-gurugram",
+      "Chemical Peels": "/service/chemical-peels-acne-in-gurugram",
+      "Laser Resurfacing": "/service/fractional-laser-acne-in-gurugram",
+      "Stem Cell Treatment": "/treatment/anti-aging-treatment-in-gurugram", // Link to category
+      "Hair Transplant": "/treatment/hair-treatments-in-gurugram", // Link to category
+      "Ayurvedic Treatments": "/treatment/medifacial-in-gurugram", // Link to category
+      "Dermal Fillers": "/treatment/anti-aging-treatment-in-gurugram", // Link to category
+      "CO2 Laser": "/service/fractional-laser-acne-in-gurugram",
+      "Q-Switched Laser": "/service/laser-freckles-treatment-in-gurugram",
+      "Thread Lift": "/treatment/anti-aging-treatment-in-gurugram", // Link to category
+      CoolSculpting: "/service/cryolipolysis-treatment-in-gurugram",
+      "Body Contouring": "/treatment/body-contouring-in-gurugram",
 
       // Acne treatments
-      "Acne Peels": "/service/acne-peels",
-      "Advanced Acne Treatments": "/service/advanced-acne-treatments",
-      "Carbon Peels": "/service/carbon-peels",
-      "Fractional Laser": "/service/fractional-laser-acne",
-      "Radiofrequency Microneedling": "/service/radiofrequency-microneedling",
-      "Laser for Freckles": "/service/laser-freckles-treatment",
-      "Acne Cleanup Facial": "/service/acne-cleanup-facial",
-      "Derma roller": "/service/derma-roller-acne",
+      "Acne Peels": "/service/acne-peels-in-gurugram",
+      "Advanced Acne Treatments": "/service/advanced-acne-treatments-in-gurugram",
+      "Carbon Peels": "/service/carbon-peels-in-gurugram",
+      "Fractional Laser": "/service/fractional-laser-acne-in-gurugram",
+      "Radiofrequency Microneedling": "/service/radiofrequency-microneedling-in-gurugram",
+      "Laser for Freckles": "/service/laser-freckles-treatment-in-gurugram",
+      "Acne Cleanup Facial": "/service/acne-cleanup-facial-in-gurugram",
+      "Derma roller": "/service/derma-roller-acne-in-gurugram",
       "Microneedling Radiofrequency for stretch Marks":
-        "/service/microneedling-radiofrequency-stretch-marks",
+        "/service/microneedling-radiofrequency-stretch-marks-in-gurugram",
 
       // Pigmentation treatments
-      Freckles: "/service/freckle-treatment",
-      "Depigmentation Peels": "/service/depigmentation-peels",
-      Cosmelan: "/service/cosmelan-depigmentation",
-      "Glow Peel": "/service/glow-brightening-peel",
-      "Dermapen 4 for Pigmentation": "/service/dermapen-for-pigmentation",
-      "PRP Vampire Facial": "/service/prp-vampire-facial",
-      "Hydrafacial Basic": "/service/hydrafacial-basic",
-      "HydraFacial Elite": "/service/hydrafacial-elite",
+      Freckles: "/service/freckle-treatment-in-gurugram",
+      "Depigmentation Peels": "/service/depigmentation-peels-in-gurugram",
+      Cosmelan: "/service/cosmelan-depigmentation-in-gurugram",
+      "Glow Peel": "/service/glow-brightening-peel-in-gurugram",
+      "Dermapen 4 for Pigmentation": "/service/dermapen-for-pigmentation-in-gurugram",
+      "PRP Vampire Facial": "/service/prp-vampire-facial-in-gurugram",
+      "Hydrafacial Basic": "/service/hydrafacial-basic-in-gurugram",
+      "HydraFacial Elite": "/service/hydrafacial-elite-in-gurugram",
 
       // Anti-aging treatments
-      "Anti-aging Peels": "/service/anti-aging-peels",
-      "Collagen Boosters": "/service/collagen-boosters",
-      "Skin Tightening": "/service/skin-tightening-treatment",
-      "Wrinkles Treatment": "/service/wrinkles-treatment",
+      "Anti-aging Peels": "/service/anti-aging-peels-in-gurugram",
+      "Collagen Boosters": "/service/collagen-boosters-in-gurugram",
+      "Skin Tightening": "/service/skin-tightening-treatment-in-gurugram",
+      "Wrinkles Treatment": "/service/wrinkles-treatment-in-gurugram",
 
       // Hair treatments
-      QR678: "/service/qr678-treatment",
-      "Hair Growth Boosters": "/service/hair-growth-boosters",
-      GFC: "/service/gfc-therapy",
-      Exames: "/service/specialized-hair-exams",
+      QR678: "/service/qr678-treatment-in-gurugram",
+      "Hair Growth Boosters": "/service/hair-growth-boosters-in-gurugram",
+      GFC: "/service/gfc-therapy-in-gurugram",
+      Exames: "/service/specialized-hair-exams-in-gurugram",
 
       // Skin treatments
-      Xanthelasma: "/service/xanthelasma-removal",
-      Melasma: "/service/melasma-treatment",
+      Xanthelasma: "/service/xanthelasma-removal-in-gurugram",
+      Melasma: "/service/melasma-treatment-in-gurugram",
 
       // Under Eyes treatments
-      "Dark Circles Removal": "/service/dark-circles-removal",
-      "Under Eye Boosters": "/service/under-eye-boosters",
+      "Dark Circles Removal": "/service/dark-circles-removal-in-gurugram",
+      "Under Eye Boosters": "/service/under-eye-boosters-in-gurugram",
 
       // Pigmentation treatments
-      "Skin Boosters": "/service/skin-boosters-pigmentation",
+      "Skin Boosters": "/service/skin-boosters-pigmentation-in-gurugram",
 
       // Medifacial treatments
-      "Diamond Polishing": "/service/diamond-polishing",
-      OxyFacials: "/service/oxy-facials",
-      Oxyglow: "/service/oxyglow-treatment",
-      "InstaBright Rejuvenation": "/service/instabright-rejuvenation",
-      "Powerlift Medifacial": "/service/powerlift-medifacial",
-      "IV Infusions for glow": "/service/iv-infusions-glow",
+      "Diamond Polishing": "/service/diamond-polishing-in-gurugram",
+      OxyFacials: "/service/oxy-facials-in-gurugram",
+      Oxyglow: "/service/oxyglow-treatment-in-gurugram",
+      "InstaBright Rejuvenation": "/service/instabright-rejuvenation-in-gurugram",
+      "Powerlift Medifacial": "/service/powerlift-medifacial-in-gurugram",
+      "IV Infusions for glow": "/service/iv-infusions-glow-in-gurugram",
 
       // Laser treatments
-      "Laser Hair Removal": "/service/laser-hair-removal",
+      "Laser Hair Removal": "/service/laser-hair-removal-in-gurugram",
       "Laser Hair Reduction for Females":
-        "/service/laser-hair-reduction-females",
-      "Laser Hair Reduction for Males": "/service/laser-hair-reduction-males",
-      "Tattoo Removal": "/service/tattoo-removal",
-      "Birthmark removal": "/service/birthmark-removal",
-      "Mole removal": "/service/laser-mole-removal",
-      "Wart Removal": "/service/wart-removal-laser",
+        "/service/laser-hair-reduction-females-in-gurugram",
+      "Laser Hair Reduction for Males": "/service/laser-hair-reduction-males-in-gurugram",
+      "Tattoo Removal": "/service/tattoo-removal-in-gurugram",
+      "Birthmark removal": "/service/birthmark-removal-in-gurugram",
+      "Mole removal": "/service/laser-mole-removal-in-gurugram",
+      "Wart Removal": "/service/wart-removal-laser-in-gurugram",
 
       // Body contouring
-      "Weight Loss Treatments": "/service/weight-loss-treatments",
-      "Cellulite Treatment": "/service/cellulite-treatment",
-      "Fat Reduction": "/service/fat-reduction-treatment",
-      Cryolipolysis: "/service/cryolipolysis-treatment",
-      "Body Shaping": "/service/body-shaping-treatment",
+      "Weight Loss Treatments": "/service/weight-loss-treatments-in-gurugram",
+      "Cellulite Treatment": "/service/cellulite-treatment-in-gurugram",
+      "Fat Reduction": "/service/fat-reduction-treatment-in-gurugram",
+      Cryolipolysis: "/service/cryolipolysis-treatment-in-gurugram",
+      "Body Shaping": "/service/body-shaping-treatment-in-gurugram",
     };
 
     return quizToServiceMap[treatmentName] || "/"; // Fallback to home if no mapping found
