@@ -1,13 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { ArrowLeftOutlined, ArrowRightOutlined } from "@ant-design/icons";
 import happyClientOne from "../../assets/videos/Happy clients/Happyclients1.mp4";
-import BF1 from "../../assets/images/beforeAfter/BF1.png";
-import BF2 from "../../assets/images/beforeAfter/BF2.png";
-import BF4 from "../../assets/images/beforeAfter/BF4.png";
-import BF5 from "../../assets/images/beforeAfter/BF5.png";
-import BF6 from "../../assets/images/beforeAfter/BF6.png";
-import BF8 from "../../assets/images/beforeAfter/BF8.png";
-import BF9 from "../../assets/images/beforeAfter/BF9.png";
 
 const videos = [
   {
@@ -35,128 +29,55 @@ const videos = [
   },
 ];
 
-const beforeAfterCases = [
-  {
-    title: "Before and after case 1",
-    image: BF1,
-  },
-  {
-    title: "Before and after case 2",
-    image: BF2,
-  },
-  {
-    title: "Before and after case 3",
-    image: BF4,
-  },
-  {
-    title: "Before and after case 4",
-    image: BF5,
-  },
-  {
-    title: "Before and after case 5",
-    image: BF6,
-  },
-  {
-    title: "Before and after case 6",
-    image: BF8,
-  },
-  {
-    title: "Before and after case 7",
-    image: BF9,
-  },
-];
+// Every BF<n>.png in the beforeAfter folder, ordered by number (BF1, BF2 … BF35).
+// Excluded from the section: BF32.
+const beforeAfterImages = import.meta.glob(
+  [
+    "../../assets/images/beforeAfter/BF*.png",
+    "!../../assets/images/beforeAfter/BF32.png",
+  ],
+  { eager: true, import: "default" },
+);
+const beforeAfterCases = Object.entries(beforeAfterImages)
+  .map(([path, image]) => ({ n: Number(path.match(/BF(\d+)\.png$/)[1]), image }))
+  .sort((a, b) => a.n - b.n)
+  .map(({ image }, index) => ({ title: `Before and after case ${index + 1}`, image }));
 
-const BEFORE_AFTER_VISIBLE_COUNT = 4;
-const BEFORE_AFTER_GAP = 24;
-const BEFORE_AFTER_AUTO_SCROLL_MS = 3200;
+const BEFORE_AFTER_AUTO_MS = 3800;
+const serif = { fontFamily: '"Playfair Display", Georgia, serif' };
 
 const HappyClientsSection = () => {
-  const [beforeAfterStartIndex, setBeforeAfterStartIndex] = useState(
-    BEFORE_AFTER_VISIBLE_COUNT
-  );
-  const [beforeAfterSlideWidth, setBeforeAfterSlideWidth] = useState(0);
-  const [beforeAfterTransitionEnabled, setBeforeAfterTransitionEnabled] =
-    useState(true);
-  const beforeAfterViewportRef = useRef(null);
-  const beforeAfterResetTimeoutRef = useRef(null);
-  const carouselBeforeAfterCases = useMemo(
-    () => [
-      ...beforeAfterCases.slice(-BEFORE_AFTER_VISIBLE_COUNT),
-      ...beforeAfterCases,
-      ...beforeAfterCases.slice(0, BEFORE_AFTER_VISIBLE_COUNT),
-    ],
-    []
-  );
+  const trackRef = useRef(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    const updateBeforeAfterSlideWidth = () => {
-      if (!beforeAfterViewportRef.current) {
-        return;
-      }
-
-      const viewportWidth = beforeAfterViewportRef.current.offsetWidth;
-      const nextSlideWidth =
-        (viewportWidth - BEFORE_AFTER_GAP * (BEFORE_AFTER_VISIBLE_COUNT - 1)) /
-        BEFORE_AFTER_VISIBLE_COUNT;
-
-      setBeforeAfterSlideWidth(nextSlideWidth);
-    };
-
-    updateBeforeAfterSlideWidth();
-    window.addEventListener("resize", updateBeforeAfterSlideWidth);
-
-    return () => {
-      window.removeEventListener("resize", updateBeforeAfterSlideWidth);
-    };
-  }, []);
-
-  useEffect(() => {
-    const autoScrollTimer = window.setInterval(() => {
-      setBeforeAfterStartIndex((currentIndex) => currentIndex + 1);
-    }, BEFORE_AFTER_AUTO_SCROLL_MS);
-
-    return () => window.clearInterval(autoScrollTimer);
-  }, []);
-
-  useEffect(() => {
-    window.clearTimeout(beforeAfterResetTimeoutRef.current);
-
-    if (
-      beforeAfterStartIndex >=
-      beforeAfterCases.length + BEFORE_AFTER_VISIBLE_COUNT
-    ) {
-      beforeAfterResetTimeoutRef.current = window.setTimeout(() => {
-        setBeforeAfterTransitionEnabled(false);
-        setBeforeAfterStartIndex(BEFORE_AFTER_VISIBLE_COUNT);
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            setBeforeAfterTransitionEnabled(true);
-          });
-        });
-      }, 700);
-    } else if (beforeAfterStartIndex < BEFORE_AFTER_VISIBLE_COUNT) {
-      beforeAfterResetTimeoutRef.current = window.setTimeout(() => {
-        setBeforeAfterTransitionEnabled(false);
-        setBeforeAfterStartIndex(
-          beforeAfterCases.length + beforeAfterStartIndex
-        );
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            setBeforeAfterTransitionEnabled(true);
-          });
-        });
-      }, 700);
+  // Scroll the track by one card (or back to the start at the end).
+  const scrollByCard = (direction) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector("[data-card]");
+    const step = card ? card.offsetWidth + 24 : track.clientWidth;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (direction > 0 && track.scrollLeft >= maxScroll - 4) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (direction < 0 && track.scrollLeft <= 4) {
+      track.scrollTo({ left: maxScroll, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: direction * step, behavior: "smooth" });
     }
-
-    return () => window.clearTimeout(beforeAfterResetTimeoutRef.current);
-  }, [beforeAfterStartIndex]);
-
-  const showPreviousBeforeAfter = () => {
-    setBeforeAfterStartIndex((currentIndex) => currentIndex - 1);
   };
 
-  const showNextBeforeAfter = () => {
-    setBeforeAfterStartIndex((currentIndex) => currentIndex + 1);
+  useEffect(() => {
+    if (isPaused) return undefined;
+    const timer = window.setInterval(() => scrollByCard(1), BEFORE_AFTER_AUTO_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    setProgress(maxScroll > 0 ? track.scrollLeft / maxScroll : 0);
   };
 
   return (
@@ -241,79 +162,133 @@ const HappyClientsSection = () => {
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.08 }}
-          className="mx-auto mt-16 max-w-[104rem]"
+        {/* Before & after gallery */}
+        <div
+          className="mt-28"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
         >
-          <div className="mb-8 text-center">
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-[11px] uppercase tracking-[0.32em] text-[#d6b384]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#d6b384]" />
-              Before & Afters transformations
-            </div>
-            
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/75">
-              A curated look at real treatment progress and visible refinement
-              captured through original client before and after results.
-            </p>
-          </div>
-
-          <div className="relative px-4">
-            <button
-              type="button"
-              onClick={showPreviousBeforeAfter}
-              className="absolute left-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#10233f]/85 text-lg text-white transition-all duration-200 hover:border-[#d6b384] hover:bg-[#10233f]"
-              aria-label="Show previous before and after photos"
-            >
-              ←
-            </button>
-
-            <div ref={beforeAfterViewportRef} className="overflow-hidden">
-              <div
-                className="flex gap-6"
-                style={{
-                  transform: `translateX(-${
-                    beforeAfterStartIndex * (beforeAfterSlideWidth + BEFORE_AFTER_GAP)
-                  }px)`,
-                  transition: beforeAfterTransitionEnabled
-                    ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)"
-                    : "none",
-                }}
-              >
-                {carouselBeforeAfterCases.map((item, index) => (
-                  <div
-                    key={`${item.title}-${index}`}
-                    className="shrink-0 overflow-hidden rounded-[30px] border border-[#e7dccd] bg-white shadow-[0_18px_44px_rgba(17,24,39,0.08)]"
-                    style={{
-                      width: beforeAfterSlideWidth
-                        ? `${beforeAfterSlideWidth}px`
-                        : `calc((100% - ${BEFORE_AFTER_GAP * 3}px) / 4)`,
-                    }}
-                  >
-                    <div className="relative overflow-hidden">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="aspect-[1/1] w-full object-cover"
-                      />
-                    </div>
-                  </div>
-                ))}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-between gap-8 md:flex-row md:items-end"
+          >
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-[11px] uppercase tracking-[0.32em] text-[#d6b384]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#d6b384]" />
+                Before & Afters transformations
               </div>
+              <h3
+                className="mt-6 text-4xl leading-[1.1] text-white md:text-5xl"
+                style={serif}
+              >
+                Real results,{" "}
+                <span className="italic text-[#d6b384]">visibly refined.</span>
+              </h3>
+              <p className="mt-5 max-w-xl text-base leading-7 text-white/70">
+                A curated look at real treatment progress and visible refinement
+                captured through original client before and after results.
+              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={showNextBeforeAfter}
-              className="absolute right-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#10233f]/85 text-lg text-white transition-all duration-200 hover:border-[#d6b384] hover:bg-[#10233f]"
-              aria-label="Show next before and after photos"
+            <div className="flex shrink-0 gap-3">
+              <button
+                type="button"
+                onClick={() => scrollByCard(-1)}
+                className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#d6b384] hover:bg-[#d6b384] hover:text-[#10233f]"
+                aria-label="Show previous before and after photos"
+              >
+                <ArrowLeftOutlined />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByCard(1)}
+                className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#d6b384] hover:bg-[#d6b384] hover:text-[#10233f]"
+                aria-label="Show next before and after photos"
+              >
+                <ArrowRightOutlined />
+              </button>
+            </div>
+          </motion.div>
+
+          <div
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            className="-mx-6 mt-12 flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {beforeAfterCases.map((item, index) => (
+              <motion.figure
+                key={item.title}
+                data-card
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: Math.min(index, 3) * 0.08 }}
+                className="group w-[82%] shrink-0 snap-start sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)]"
+              >
+                <div className="overflow-hidden rounded-[28px] bg-white p-2.5 shadow-[0_30px_70px_rgba(0,0,0,0.3)] transition duration-500 group-hover:-translate-y-1.5">
+                  <div className="overflow-hidden rounded-[20px]">
+                    <img
+                      src={item.image}
+                      alt={`${item.title} at Elaria Esthetique, Gurugram`}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full bg-white object-contain transition duration-700 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </div>
+                <figcaption className="mt-4 flex items-center gap-3 px-2 text-xs uppercase tracking-[0.25em] text-white/45">
+                  <span className="text-[#d6b384]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="h-px w-8 bg-white/20" />
+                  Real client result
+                </figcaption>
+              </motion.figure>
+            ))}
+
+            {/* Closing card */}
+            <div
+              data-card
+              className="w-[82%] shrink-0 snap-start sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)]"
             >
-              →
-            </button>
+              <a
+                href="#get-in-touch"
+                className="group flex h-full flex-col justify-between gap-6 rounded-[28px] border border-dashed border-[#d6b384]/50 bg-[#d6b384]/[0.06] p-7 sm:aspect-square sm:h-auto sm:p-8 transition hover:bg-[#d6b384]/[0.12]"
+              >
+                <span className="text-[11px] uppercase tracking-[0.32em] !text-[#d6b384]">
+                  Your story next
+                </span>
+                <span>
+                  <span
+                    className="block text-3xl leading-tight !text-white md:text-4xl xl:text-[1.9rem]"
+                    style={serif}
+                  >
+                    Your transformation{" "}
+                    <span className="italic text-[#d6b384]">could be next.</span>
+                  </span>
+                  <span className="mt-4 block text-sm leading-6 !text-white/65">
+                    Start with a consultation at our Sector 47, Gurugram clinic.
+                  </span>
+                </span>
+                <span className="inline-flex w-max items-center gap-3 rounded-full bg-[#d6b384] px-6 py-3 text-sm font-semibold !text-[#10233f] transition group-hover:bg-[#e2c194]">
+                  Book Consultation
+                  <ArrowRightOutlined className="transition group-hover:translate-x-1" />
+                </span>
+              </a>
+            </div>
           </div>
-        </motion.div>
+
+          {/* Scroll progress */}
+          <div className="mt-8 h-px w-full bg-white/10">
+            <div
+              className="h-px bg-[#d6b384] transition-[width] duration-300"
+              style={{ width: `${Math.max(progress, 0.08) * 100}%` }}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

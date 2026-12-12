@@ -1,15 +1,21 @@
 import React, { useState } from "react";
 import { Button, Drawer, Dropdown } from "antd";
 import {
+  ArrowRightOutlined,
   MenuOutlined,
   CloseOutlined,
   DownOutlined,
   PhoneOutlined,
   MailOutlined,
 } from "@ant-design/icons";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import elariaLogo from "../assets/images/Elaria Logo.png";
+import skinMenuImage from "../assets/images/treatments/skin.jpg";
+import hairMenuImage from "../assets/images/treatments/hair.jpg";
+import laserMenuImage from "../assets/images/treatments/laser.jpg";
+import bodyMenuImage from "../assets/images/treatments/body.jpg";
+import ayurvedaMenuImage from "../assets/images/treatments/ayurveda.jpg";
 
 const categoryLinks = [
   { key: "hair", label: "Hair Treatments", path: "/treatment/hair-treatments-in-gurugram" },
@@ -209,14 +215,222 @@ const skinNestedServiceLinks = {
 };
 
 
-const treatmentDropdownConfigs = {
-  ayurveda: {
-    key: "ayurveda",
-    navLabel: "Ayurveda",
-    path: "/treatment/ayurveda-treatments-in-gurugram",
-    widthClassName: "w-[320px]",
-    treatments: ayurvedaServices,
+// Desktop mega-menus. Links are the same as before; only the presentation changed.
+const MEGA_MENUS = [
+  {
+    key: "skin",
+    label: "Skin",
+    title: "Skin Treatments",
+    tagline: "Clinical skin care for clarity, glow and lasting confidence.",
+    path: "/treatment/skin-treatments-in-gurugram",
+    image: skinMenuImage,
+    width: "w-[920px]",
+    categories: skinCategoryLinks.filter((category) => category.key !== "skin"),
+    services: skinNestedServiceLinks,
   },
+  {
+    key: "hair",
+    label: "Hair",
+    title: "Hair Treatments",
+    tagline: "Regrowth-focused care for a healthier scalp and fuller hair.",
+    path: "/treatment/hair-treatments-in-gurugram",
+    image: hairMenuImage,
+    width: "w-[860px]",
+    categories: hairCategoryLinks,
+    services: hairNestedServiceLinks,
+  },
+  {
+    key: "laser",
+    label: "Laser",
+    title: "Laser Treatments",
+    tagline: "Precision laser technology for smooth, refined skin.",
+    path: "/treatment/laser-treatments-in-gurugram",
+    image: laserMenuImage,
+    width: "w-[860px]",
+    categories: laserCategoryLinks,
+    services: laserNestedServiceLinks,
+  },
+  {
+    key: "body-contouring",
+    label: "Body Contouring",
+    title: "Body Contouring",
+    tagline: "Non-invasive sculpting and lifting, planned around your goals.",
+    path: "/treatment/body-contouring-in-gurugram",
+    image: bodyMenuImage,
+    width: "w-[900px]",
+    categories: bodyContouringCategoryLinks,
+    services: bodyContouringNestedServiceLinks,
+  },
+  {
+    key: "ayurveda",
+    label: "Ayurveda",
+    title: "Ayurveda",
+    tagline: "Traditional rituals for deep relaxation and restorative balance.",
+    path: "/treatment/ayurveda-treatments-in-gurugram",
+    image: ayurvedaMenuImage,
+    width: "w-[720px]",
+    flat: ayurvedaServices,
+  },
+];
+
+const menuSerif = { fontFamily: '"Playfair Display", Georgia, serif' };
+
+const MegaMenu = ({ menu, onNavigate, onBook }) => {
+  const [activeKey, setActiveKey] = useState(menu.categories?.[0]?.key);
+  const activeCategory = menu.categories?.find((category) => category.key === activeKey);
+  const services = menu.flat || menu.services?.[activeKey] || [];
+
+  return (
+    // Top padding (not margin) keeps the hover area continuous from the nav link.
+    <div className={`${menu.width} pt-4`}>
+      <div className="overflow-hidden rounded-[28px] border border-[#e9dccb] bg-[#fffdf9] shadow-[0_40px_90px_-24px_rgba(16,35,63,0.35)]">
+        <div className="h-[3px] bg-gradient-to-r from-transparent via-[#d6b384] to-transparent" />
+
+        <div
+          className={`grid ${
+            menu.flat ? "grid-cols-[240px_1fr]" : "grid-cols-[225px_245px_1fr]"
+          }`}
+        >
+          {/* Feature panel */}
+          <Link
+            to={menu.path}
+            onClick={onNavigate}
+            className="group relative m-3 flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[22px] p-6 !text-white"
+          >
+            <img
+              src={menu.image}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#10233f] via-[#10233f]/65 to-[#10233f]/5" />
+            <div className="relative">
+              <p className="whitespace-nowrap text-[10px] uppercase tracking-[0.24em] text-[#d6b384]">
+                Elaria · Gurugram
+              </p>
+              <p className="mt-2 text-[1.6rem] leading-tight" style={menuSerif}>
+                {menu.title}
+              </p>
+              <p className="mt-2 text-xs leading-5 text-white/75">{menu.tagline}</p>
+              <span className="mt-4 inline-flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-[#efc98a]">
+                Explore all
+                <ArrowRightOutlined className="text-[10px] transition group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+
+          {/* Categories */}
+          {!menu.flat && (
+            <div className="border-r border-[#f0e6d8] py-6 pl-3 pr-4">
+              <p className="px-4 text-[10px] uppercase tracking-[0.32em] text-[#9a7b52]">
+                Categories
+              </p>
+              <ul className="mt-3 space-y-0.5">
+                {menu.categories.map((category) => {
+                  const isActive = category.key === activeKey;
+                  return (
+                    <li key={category.key}>
+                      <Link
+                        to={category.path}
+                        onClick={onNavigate}
+                        onMouseEnter={() => setActiveKey(category.key)}
+                        onFocus={() => setActiveKey(category.key)}
+                        className={`relative flex items-center justify-between gap-3 rounded-[14px] px-4 py-2.5 text-[14px] transition-all duration-300 ${
+                          isActive
+                            ? "bg-[#f5ede1] !text-[#10233f]"
+                            : "!text-slate-600 hover:!text-[#10233f]"
+                        }`}
+                      >
+                        <span
+                          className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-[#b8925f] transition-opacity duration-300 ${
+                            isActive ? "opacity-100" : "opacity-0"
+                          }`}
+                        />
+                        <span className="leading-snug">{category.label}</span>
+                        <ArrowRightOutlined
+                          className={`text-[10px] transition-all duration-300 ${
+                            isActive
+                              ? "translate-x-0 text-[#b8925f] opacity-100"
+                              : "-translate-x-1 opacity-0"
+                          }`}
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {/* Services */}
+          <div className="py-6 pl-6 pr-7">
+            <div className="flex items-baseline justify-between gap-4 border-b border-[#f0e6d8] pb-3">
+              <p className="text-lg text-[#10233f]" style={menuSerif}>
+                {menu.flat ? "Rituals & Therapies" : activeCategory?.label}
+              </p>
+              {activeCategory && (
+                <Link
+                  to={activeCategory.path}
+                  onClick={onNavigate}
+                  className="shrink-0 text-[11px] uppercase tracking-[0.2em] !text-[#9a7b52] transition hover:!text-[#10233f]"
+                >
+                  View all
+                </Link>
+              )}
+            </div>
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.ul
+                key={activeKey || menu.key}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.22 }}
+                className="mt-2 grid max-h-[340px] grid-cols-2 gap-x-5 overflow-y-auto pr-1"
+              >
+                {services.map((service) => (
+                  <li key={service.label}>
+                    <Link
+                      to={service.path}
+                      onClick={onNavigate}
+                      className="group flex items-start gap-3 border-b border-dashed border-[#efe4d4] py-3 text-[13.5px] leading-5 !text-slate-600 transition hover:!text-[#10233f]"
+                    >
+                      <span className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rotate-45 bg-[#d6b384] transition group-hover:bg-[#10233f]" />
+                      <span className="transition group-hover:translate-x-0.5">{service.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </motion.ul>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Footer strip */}
+        <div className="flex items-center justify-between gap-6 border-t border-[#f0e6d8] bg-[#f8f2e9] px-7 py-4">
+          <p className="text-sm text-slate-600">
+            <span className="italic text-[#10233f]" style={menuSerif}>
+              Not sure what&apos;s right for you?
+            </span>{" "}
+            Our doctors will guide you.
+          </p>
+          <div className="flex items-center gap-5">
+            <a
+              href="tel:+919266511393"
+              className="flex items-center gap-2 whitespace-nowrap text-xs font-medium tracking-[0.06em] !text-[#10233f] transition hover:!text-[#9a7b52]"
+            >
+              <PhoneOutlined /> +91 92665 11393
+            </a>
+            <button
+              type="button"
+              onClick={onBook}
+              className="cursor-pointer whitespace-nowrap rounded-full bg-[#10233f] px-5 py-2.5 text-xs font-medium tracking-[0.08em] text-white transition hover:bg-[#1a3457]"
+            >
+              Book Consultation
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 const navVariants = {
@@ -226,13 +440,7 @@ const navVariants = {
 
 const Navbar = ({ onBookAppointment }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeHairCategory, setActiveHairCategory] = useState(
-    "hair-thinning-hair-fall"
-  );
-  const [activeLaserCategory, setActiveLaserCategory] = useState("laser-hair");
-  const [activeBodyContouringCategory, setActiveBodyContouringCategory] =
-    useState("weight-loss-program");
-  const [activeSkinCategory, setActiveSkinCategory] = useState("acne-scars");
+  const [openMenu, setOpenMenu] = useState(null);
   const navigate = useNavigate();
 
   const scrollToSection = (id) => {
@@ -247,262 +455,11 @@ const Navbar = ({ onBookAppointment }) => {
     }, 120);
   };
 
-  const skinMenuItems = [
-    {
-      key: "menu-grid",
-      style: { padding: 0, background: "transparent", border: "none" },
-      label: (
-        <div className="w-[860px] overflow-hidden rounded-[24px] border border-[#e7dccd] bg-[linear-gradient(180deg,#fffdfa,#f8f1e7)] shadow-[0_22px_50px_rgba(17,24,39,0.12)]">
-          <div className="grid grid-cols-[1.08fr_0.92fr]">
-            <div className="border-r border-[#eadfce] px-2 py-2">
-              <div className="border-b border-[#eadfce] py-1">
-                {skinCategoryLinks
-                  .filter((category) => category.key !== "skin")
-                  .map((category) => (
-                    <button
-                      key={category.key}
-                      type="button"
-                      onClick={() => navigate(category.path)}
-                      onMouseEnter={() => setActiveSkinCategory(category.key)}
-                      className={`flex w-full items-center justify-between rounded-[14px] px-5 py-3 text-left text-sm font-medium transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                        activeSkinCategory === category.key
-                          ? "bg-[#f6ead8] text-black"
-                          : "text-[#9a7b52]"
-                      }`}
-                    >
-                      {category.label}
-                      <span className="text-xs">{">"}</span>
-                    </button>
-                  ))}
-              </div>
-
-              <div className="grid grid-cols-2 gap-1 py-2">
-                {skinDirectServiceLinks.map((service) => (
-                  <button
-                    key={service.label}
-                    type="button"
-                    onClick={() => navigate(service.path)}
-                    onMouseEnter={() => setActiveSkinCategory(null)}
-                    className="rounded-[14px] px-4 py-3 text-left text-sm font-medium text-[#9a7b52] transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black"
-                  >
-                    {service.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="min-h-[420px] px-2 py-2">
-              {activeSkinCategory ? (
-                <div className="max-h-[404px] overflow-y-auto">
-                  {skinNestedServiceLinks[activeSkinCategory]?.map((service, index) => (
-                    <button
-                      key={service.label}
-                      type="button"
-                      onClick={() => navigate(service.path)}
-                      className={`block w-full border-b border-[#f0e5d9] px-5 py-4 text-left text-sm font-medium text-[#9a7b52] transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                        index === skinNestedServiceLinks[activeSkinCategory].length - 1
-                          ? "last:border-b-0"
-                          : ""
-                      }`}
-                    >
-                      {service.label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex h-full min-h-[404px] items-center justify-center px-8 text-center text-sm leading-7 text-[#9a7b52]">
-                  Hover a skin subcategory to see its detailed services here.
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      ),
-    },
-  ];
-
-  const hairMenuItems = [
-    {
-      key: "menu-grid",
-      style: { padding: 0, background: "transparent", border: "none" },
-      label: (
-        <div className="w-[760px] overflow-hidden rounded-[24px] border border-[#e7dccd] bg-[linear-gradient(180deg,#fffdfa,#f8f1e7)] shadow-[0_22px_50px_rgba(17,24,39,0.12)]">
-          <div className="grid grid-cols-[0.95fr_1.05fr]">
-            <div className="border-r border-[#eadfce] px-2 py-2">
-              {hairCategoryLinks.map((category) => (
-                <button
-                  key={category.key}
-                  type="button"
-                  onClick={() => navigate(category.path)}
-                  onMouseEnter={() => setActiveHairCategory(category.key)}
-                  className={`flex w-full items-center justify-between rounded-[14px] px-5 py-4 text-left text-sm font-medium transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                    activeHairCategory === category.key
-                      ? "bg-[#f6ead8] text-black"
-                      : "text-[#9a7b52]"
-                  }`}
-                >
-                  {category.label}
-                  <span className="text-xs">{">"}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="min-h-[220px] px-2 py-2">
-              <div className="max-h-[204px] overflow-y-auto">
-                {hairNestedServiceLinks[activeHairCategory]?.map((service, index) => (
-                  <button
-                    key={service.label}
-                    type="button"
-                    onClick={() => navigate(service.path)}
-                    className={`block w-full border-b border-[#f0e5d9] px-5 py-4 text-left text-sm font-medium text-[#9a7b52] transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                      index === hairNestedServiceLinks[activeHairCategory].length - 1
-                        ? "last:border-b-0"
-                        : ""
-                    }`}
-                  >
-                    {service.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-  ];
-
-  const laserMenuItems = [
-    {
-      key: "menu-grid",
-      style: { padding: 0, background: "transparent", border: "none" },
-      label: (
-        <div className="w-[720px] overflow-hidden rounded-[24px] border border-[#e7dccd] bg-[linear-gradient(180deg,#fffdfa,#f8f1e7)] shadow-[0_22px_50px_rgba(17,24,39,0.12)]">
-          <div className="grid grid-cols-[0.9fr_1.1fr]">
-            <div className="border-r border-[#eadfce] px-2 py-2">
-              {laserCategoryLinks.map((category) => (
-                <button
-                  key={category.key}
-                  type="button"
-                  onClick={() => navigate(category.path)}
-                  onMouseEnter={() => setActiveLaserCategory(category.key)}
-                  className={`flex w-full items-center justify-between rounded-[14px] px-5 py-4 text-left text-sm font-medium transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                    activeLaserCategory === category.key
-                      ? "bg-[#f6ead8] text-black"
-                      : "text-[#9a7b52]"
-                  }`}
-                >
-                  {category.label}
-                  <span className="text-xs">{">"}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="min-h-[220px] px-2 py-2">
-              <div className="max-h-[204px] overflow-y-auto">
-                {laserNestedServiceLinks[activeLaserCategory]?.map(
-                  (service, index) => (
-                    <button
-                      key={service.label}
-                      type="button"
-                      onClick={() => navigate(service.path)}
-                      className={`block w-full border-b border-[#f0e5d9] px-5 py-4 text-left text-sm font-medium text-[#9a7b52] transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                        index ===
-                        laserNestedServiceLinks[activeLaserCategory].length - 1
-                          ? "last:border-b-0"
-                          : ""
-                      }`}
-                    >
-                      {service.label}
-                    </button>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-  ];
-
-  const bodyContouringMenuItems = [
-    {
-      key: "menu-grid",
-      style: { padding: 0, background: "transparent", border: "none" },
-      label: (
-        <div className="w-[800px] overflow-hidden rounded-[24px] border border-[#e7dccd] bg-[linear-gradient(180deg,#fffdfa,#f8f1e7)] shadow-[0_22px_50px_rgba(17,24,39,0.12)]">
-          <div className="grid grid-cols-[1fr_1fr]">
-            <div className="border-r border-[#eadfce] px-2 py-2">
-              {bodyContouringCategoryLinks.map((category) => (
-                <button
-                  key={category.key}
-                  type="button"
-                  onClick={() => navigate(category.path)}
-                  onMouseEnter={() => setActiveBodyContouringCategory(category.key)}
-                  className={`flex w-full items-center justify-between rounded-[14px] px-5 py-4 text-left text-sm font-medium transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                    activeBodyContouringCategory === category.key
-                      ? "bg-[#f6ead8] text-black"
-                      : "text-[#9a7b52]"
-                  }`}
-                >
-                  {category.label}
-                  <span className="text-xs">{">"}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="min-h-[260px] px-2 py-2">
-              <div className="max-h-[244px] overflow-y-auto">
-                {bodyContouringNestedServiceLinks[
-                  activeBodyContouringCategory
-                ]?.map((service, index) => (
-                  <button
-                    key={service.label}
-                    type="button"
-                    onClick={() => navigate(service.path)}
-                    className={`block w-full border-b border-[#f0e5d9] px-5 py-4 text-left text-sm font-medium text-[#9a7b52] transition-all duration-200 hover:bg-[#f3e4cf] hover:text-black ${
-                      index ===
-                      bodyContouringNestedServiceLinks[activeBodyContouringCategory]
-                        .length -
-                        1
-                        ? "last:border-b-0"
-                        : ""
-                    }`}
-                  >
-                    {service.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-  ];
-
-  const getTreatmentMenuItems = (config) => [
-    {
-      key: `${config.key}-menu`,
-      style: { padding: 0, background: "transparent", border: "none" },
-      label: (
-        <div
-          className={`${config.widthClassName} overflow-hidden rounded-[24px] border border-[#e7dccd] bg-[linear-gradient(180deg,#fffdfa,#f8f1e7)] shadow-[0_22px_50px_rgba(17,24,39,0.12)]`}
-        >
-          <div className="max-h-[360px] overflow-y-auto py-2">
-            {config.treatments.map((treatment) => (
-              <button
-                key={treatment.label}
-                type="button"
-                onClick={() => navigate(treatment.path)}
-                className="block w-full border-b border-[#f0e5d9] px-5 py-4 text-left text-sm font-medium text-[#9a7b52] transition-all duration-200 last:border-b-0 hover:bg-[#f3e4cf] hover:text-black"
-              >
-                {treatment.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      ),
-    },
-  ];
+  const closeMenu = () => setOpenMenu(null);
+  const bookFromMenu = () => {
+    closeMenu();
+    if (onBookAppointment) onBookAppointment();
+  };
 
   return (
     <motion.header
@@ -555,125 +512,36 @@ const Navbar = ({ onBookAppointment }) => {
               Home
             </button>
 
-            <Dropdown
-              menu={{
-                items: skinMenuItems,
-                style: {
-                  padding: 0,
-                  background: "transparent",
-                  border: "none",
-                  boxShadow: "none",
-                },
-              }}
-              trigger={["hover"]}
-              placement="bottomCenter"
-              overlayClassName="!bg-transparent !shadow-none"
-            >
-              <button
-                type="button"
-                onClick={() => navigate("/treatment/skin-treatments-in-gurugram")}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
+            {MEGA_MENUS.map((menu) => (
+              <Dropdown
+                key={menu.key}
+                open={openMenu === menu.key}
+                onOpenChange={(isOpen) => setOpenMenu(isOpen ? menu.key : null)}
+                trigger={["hover"]}
+                placement="bottom"
+                popupRender={() => (
+                  <MegaMenu menu={menu} onNavigate={closeMenu} onBook={bookFromMenu} />
+                )}
               >
-                Skin
-                <DownOutlined className="text-xs" />
-              </button>
-            </Dropdown>
-
-            <Dropdown
-              menu={{
-                items: hairMenuItems,
-                style: {
-                  padding: 0,
-                  background: "transparent",
-                  border: "none",
-                  boxShadow: "none",
-                },
-              }}
-              trigger={["hover"]}
-              placement="bottomCenter"
-              overlayClassName="!bg-transparent !shadow-none"
-            >
-              <button
-                type="button"
-                onClick={() => navigate("/treatment/hair-treatments-in-gurugram")}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
-              >
-                Hair
-                <DownOutlined className="text-xs" />
-              </button>
-            </Dropdown>
-
-            <Dropdown
-              menu={{
-                items: laserMenuItems,
-                style: {
-                  padding: 0,
-                  background: "transparent",
-                  border: "none",
-                  boxShadow: "none",
-                },
-              }}
-              trigger={["hover"]}
-              placement="bottomCenter"
-              overlayClassName="!bg-transparent !shadow-none"
-            >
-              <button
-                type="button"
-                onClick={() => navigate("/treatment/laser-treatments-in-gurugram")}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
-              >
-                Laser
-                <DownOutlined className="text-xs" />
-              </button>
-            </Dropdown>
-
-            <Dropdown
-              menu={{
-                items: bodyContouringMenuItems,
-                style: {
-                  padding: 0,
-                  background: "transparent",
-                  border: "none",
-                  boxShadow: "none",
-                },
-              }}
-              trigger={["hover"]}
-              placement="bottomCenter"
-              overlayClassName="!bg-transparent !shadow-none"
-            >
-              <button
-                type="button"
-                onClick={() => navigate("/treatment/body-contouring-in-gurugram")}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
-              >
-                Body Contouring
-                <DownOutlined className="text-xs" />
-              </button>
-            </Dropdown>
-
-            <Dropdown
-              menu={{
-                items: getTreatmentMenuItems(treatmentDropdownConfigs.ayurveda),
-                style: {
-                  padding: 0,
-                  background: "transparent",
-                  border: "none",
-                  boxShadow: "none",
-                },
-              }}
-              trigger={["hover"]}
-              placement="bottomCenter"
-              overlayClassName="!bg-transparent !shadow-none"
-            >
-              <button
-                type="button"
-                onClick={() => navigate("/treatment/ayurveda-treatments-in-gurugram")}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-[#9a7b52]"
-              >
-                Ayurveda
-                <DownOutlined className="text-xs" />
-              </button>
-            </Dropdown>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    navigate(menu.path);
+                  }}
+                  className={`flex items-center gap-2 text-sm font-medium transition-colors hover:text-[#9a7b52] ${
+                    openMenu === menu.key ? "text-[#9a7b52]" : "text-slate-700"
+                  }`}
+                >
+                  {menu.label}
+                  <DownOutlined
+                    className={`text-xs transition-transform duration-300 ${
+                      openMenu === menu.key ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </Dropdown>
+            ))}
 
             <button
               type="button"

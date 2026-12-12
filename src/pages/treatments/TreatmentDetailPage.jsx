@@ -7,7 +7,6 @@ import {
   ClockCircleOutlined,
   EnvironmentOutlined,
   PhoneOutlined,
-  StarFilled,
 } from "@ant-design/icons";
 import { resolveTreatmentParam, treatmentPath } from "../../treatmentRoutes";
 import { servicePath } from "../../serviceRoutes";
@@ -1110,7 +1109,7 @@ const TreatmentDetailPage = ({ onBookAppointment }) => {
 
             <motion.dl
               variants={fadeUp}
-              className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-8"
+              className="mt-12 grid max-w-md grid-cols-2 gap-4 border-t border-white/10 pt-8"
             >
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.2em] text-white/45">
@@ -1119,16 +1118,6 @@ const TreatmentDetailPage = ({ onBookAppointment }) => {
                 <dd className="mt-2 flex items-center gap-2 text-sm text-white md:text-base">
                   <ClockCircleOutlined className="text-[#d6b384]" />
                   {treatment.duration}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.2em] text-white/45">
-                  Rating
-                </dt>
-                <dd className="mt-2 flex items-center gap-2 text-sm text-white md:text-base">
-                  <StarFilled className="text-[#efae4c]" />
-                  {treatment.rating}
-                  <span className="text-white/50">({treatment.reviews})</span>
                 </dd>
               </div>
               <div>
@@ -1294,27 +1283,20 @@ const TreatmentDetailPage = ({ onBookAppointment }) => {
             </h2>
           </motion.div>
 
-          <motion.ol
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={stagger}
-            className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-          >
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {JOURNEY.map((step, index) => (
-              <motion.li
+              <li
                 key={step.title}
-                variants={fadeUp}
-                className="relative rounded-[26px] border border-[#ece3d6] bg-white p-7"
+                className="relative rounded-[26px] border border-[#ece3d6] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,35,63,0.08)]"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#10233f] text-sm font-medium text-[#d6b384]">
                   {index + 1}
                 </span>
                 <h3 className="mt-5 text-lg font-medium text-[#10233f]">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-500">{step.text}</p>
-              </motion.li>
+              </li>
             ))}
-          </motion.ol>
+          </ol>
         </div>
       </section>
 

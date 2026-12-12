@@ -6,3 +6,17 @@
 body {
   margin: 0;
 }
+/* Homepage hero: scrolling treatment ribbon */
+@keyframes elaria-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.elaria-marquee {
+  animation: elaria-marquee 45s linear infinite;
+}
+.elaria-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .elaria-marquee { animation: none; }
+}

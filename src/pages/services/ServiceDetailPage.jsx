@@ -9,7 +9,6 @@ import {
   ClockCircleOutlined,
   PhoneOutlined,
   SafetyOutlined,
-  StarFilled,
 } from "@ant-design/icons";
 import { resolveServiceParam, servicePath } from "../../serviceRoutes";
 import hairImage from "../../assets/images/treatments/hair.jpg";
@@ -3523,11 +3522,6 @@ const ServiceDetailPage = ({ onBookAppointment }) => {
   const facts = [
     { label: "Duration", value: service.duration, icon: <ClockCircleOutlined /> },
     { label: "Sessions", value: service.sessions, icon: <CalendarOutlined /> },
-    {
-      label: "Rating",
-      value: `${service.rating} (${service.reviews} reviews)`,
-      icon: <StarFilled />,
-    },
   ].filter((fact) => fact.value);
 
   return (
@@ -3609,7 +3603,7 @@ const ServiceDetailPage = ({ onBookAppointment }) => {
 
             <motion.dl
               variants={fadeUp}
-              className="mt-12 grid max-w-2xl gap-6 border-t border-white/10 pt-8 sm:grid-cols-3"
+              className="mt-12 grid max-w-xl gap-6 border-t border-white/10 pt-8 sm:grid-cols-2"
             >
               {facts.map((fact) => (
                 <div key={fact.label}>
@@ -3764,26 +3758,21 @@ const ServiceDetailPage = ({ onBookAppointment }) => {
                 Your {service.name} journey, step by step
               </SectionTitle>
             </motion.div>
-            <motion.ol
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
-              variants={staggerContainer}
-              className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-            >
+            {/* Steps are always visible (no scroll-triggered reveal) so they
+                can never get stuck hidden. */}
+            <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {service.process.map((step, index) => (
-                <motion.li
+                <li
                   key={step}
-                  variants={fadeUp}
-                  className="rounded-[24px] border border-[#ece3d6] bg-white p-6"
+                  className="rounded-[24px] border border-[#ece3d6] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,35,63,0.08)]"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#10233f] text-sm font-medium text-[#d6b384]">
                     {index + 1}
                   </span>
                   <p className="mt-4 text-sm leading-6 text-[#10233f]">{step}</p>
-                </motion.li>
+                </li>
               ))}
-            </motion.ol>
+            </ol>
           </div>
         </section>
       )}
